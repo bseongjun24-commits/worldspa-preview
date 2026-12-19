@@ -631,26 +631,5 @@ body .pg.t-fitness .fit-strip { gap: 14px; }
   body .pg.t-fitness .pg-hero .pg-hero-img, .st-fitness .st-bg > img { border-radius: 26px; }
 }
 
-/* ================= 터치 스크롤: 한 번 넘기면 한 장면씩 =================
-   휴대폰은 손가락을 튕기면 스크롤이 멀리 날아가서, 장면이 휙 지나가고 조금만 움직여도 화면이 바뀜.
-   → 장면마다 "멈추는 자리"를 두고(scroll-snap), 한 번 넘길 때 다음 자리에서 반드시 멈추게 함 (scroll-snap-stop: always).
-   PC(마우스 휠)는 js/inertia.js · js/page/story.js 가 같은 일을 하므로 터치 기기에만 적용.
-   끄려면 아래 html 규칙 한 줄만 지우면 됨. */
-.snap { position: absolute; left: 0; top: calc(var(--i, 0) * 100vh); width: 1px; height: 100vh; pointer-events: none; }
-@media (pointer: coarse) {
-  html:has(body.active-site:not(.basic):not(.pg-open)) { scroll-snap-type: y mandatory; }
-  /* 오프닝 장면: 글이 다 나온 자리 (--stop: 장면 안에서의 위치 0~1). 첫 화면은 맨 위, 마지막(600m)은 바닥 가까이 */
-  .film { position: relative; --stop: .45; }
-  .film::before {
-    content: ""; position: absolute; left: 0; top: calc((var(--h) - 100vh) * var(--stop)); width: 1px; height: 100vh; pointer-events: none;
-    scroll-snap-align: start; scroll-snap-stop: always;
-  }
-  #top { --stop: 0; }
-  .film:last-child { --stop: .6; }
-  /* 오늘의 월드스파: 내용이 다 나온 자리 (구간의 맨 끝) */
-  .today-pin { position: relative; }
-  .today-pin::after { content: ""; position: absolute; left: 0; bottom: 0; width: 1px; height: 100vh; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
-  /* 큰 화면 3장, 홈 마무리, 바닥글 */
-  .snap, .home-end { scroll-snap-align: start; scroll-snap-stop: always; }
-  #homeFooter { scroll-snap-align: end; }
-}
+/* 터치 스크롤(휴대폰): 한 번 넘기면 다음 장면까지 천천히 흘러감 → js/touch-steps.js
+   (브라우저의 scroll-snap 은 너무 빨리 넘어가서 쓰지 않음) */

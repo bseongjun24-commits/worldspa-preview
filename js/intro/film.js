@@ -1,5 +1,5 @@
 import { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion } from '../util.js';
-import { inertiaTick, smoothTo } from '../inertia.js';
+import { inertiaTick, smoothTo, glideNow, paceMs } from '../inertia.js';
 import { loadSequence, frameAt, depthAt, F } from './sequence.js';
 import { createRenderer } from './renderer.js';
 
@@ -182,7 +182,8 @@ export function initIntro() {
 
   hint.addEventListener('click', () => {
     const next = blocks.find((k) => k.top > scrollY + 10);
-    smoothTo(next ? next.top + (next.h - innerHeight) * 0.45 : sheet.offsetTop + 1);
+    const to = next ? next.top + (next.h - innerHeight) * 0.45 : sheet.offsetTop + 1;
+    if (touch) glideNow(to, paceMs(Math.abs(to - scrollY)), 'soft'); else smoothTo(to);   // 휴대폰은 천천히 흘러가게
   });
 
   if (!location.hash) { history.scrollRestoration = 'manual'; scrollTo(0, 0); }

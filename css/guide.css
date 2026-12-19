@@ -643,6 +643,9 @@ html:has(body.m-intro:not(.pg-open)) { overflow: hidden; overscroll-behavior: no
 .m-intro .sh-text { margin-top: 6px; padding-left: 0; font-size: 12.5px; letter-spacing: .08em; }
 
 .m-done #stage, .m-done .vignette, .m-done #spring, .m-done #depth, .m-done #scrollHint, .m-done .opening { display: none; }
+/* 휴대폰은 인트로 다음에 "오늘의 월드스파"와 "오시는 길"만 둠. 큰 화면 3장(사우나·피트니스·에스테틱)은 뺌
+   상세 페이지는 그대로 있고, 오늘의 월드스파의 버튼으로 들어감 */
+.m-intro .story, .m-done .story { display: none; }
 .m-done .sheet { margin-top: 0; }
 .m-done .today-pin { height: auto; --aq: 1; }
 .m-done .today { position: relative; height: auto; min-height: 100svh; }

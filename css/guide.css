@@ -394,109 +394,45 @@ body #quick .q-call, body.pg-open #quick .q-call { background: var(--gt-bg); col
 .pg .fit-rates a { padding: 12px 22px; border: 0; border-radius: 999px; color: #fff; background: var(--gd-bg); box-shadow: var(--gd-edge); transition: background .3s; }
 .pg .fit-rates a:hover { background: var(--gd-bg-on); }
 
-/* --- 배경 --- */
-/* 홈 마무리: 정보 4칸도 유리판 */
-/* 세부 페이지: 따뜻한 크림색 대신 맑은 회백색 (번갈아 깔리는 바탕) */
-.pg.t-about { --h-soft: #f5f5f7; --h-line: rgba(20, 30, 60, .1); }
-.pg.t-aesthetic { --h-soft: #f3f5f1; }
-/* 피트니스: 그냥 검정 대신 위쪽에서 은은한 빛이 내려오는 검정 */
-.pg.t-fitness > section { background: radial-gradient(90% 55% at 82% -8%, #24160e 0%, #0b0b0b 52%, #050505 100%) !important; }
-/* 바닥글: 위에서 아래로 깊어지는 남색 */
+/* --- 바닥글: 위에서 아래로 깊어지는 남색 --- */
 .footer { background: linear-gradient(180deg, #16224e 0%, #0a1230 100%); }
 
-/* ================= 세부 페이지: 유리 카드 =================
-   밝은 페이지(월드스파·에스테틱) = 흰 유리 / 피트니스 = 검은 유리 */
-:root {
-  --card-bg: rgba(255, 255, 255, .58);
-  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(255, 255, 255, .55), 0 30px 60px -38px rgba(18, 36, 80, .4), 0 2px 8px -4px rgba(18, 36, 80, .1);
-  --cardd-bg: rgba(255, 255, 255, .06);
-  --cardd-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px -36px rgba(0, 0, 0, .85);
-}
+/* ================= 세부 페이지: 홈과 같은 톤 =================
+   떠 있는 유리 카드 · 구간마다 다른 색 번짐 · 과하게 둥근 모서리를 걷어냄.
+   나눔은 가는 선과 여백으로 (기본 틀은 css/pages.css "세부 페이지 톤"). 여기서는 색과 모서리만 맞춤 */
+.pg.t-about { --h-ink: var(--navy); --h-soft: #f4f6f7; --h-line: var(--hair); }
+.pg.t-aesthetic { --h-soft: #f5f6f2; --h-line: rgba(35, 33, 30, .12); }
 
-/* --- 위쪽 막대 · 닫기 --- */
-body .pg .pg-bar { background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); border-bottom: 1px solid rgba(20, 30, 60, .08); }
-body .pg.t-fitness .pg-bar { background: rgba(10, 10, 10, .6); border-bottom-color: rgba(255, 255, 255, .1); }
+/* --- 위쪽 막대 · 닫기 (뒤로 내용이 지나가는 곳이라 유리) --- */
+body .pg .pg-bar { background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); border-bottom: 1px solid var(--hair); }
+body .pg.t-fitness .pg-bar { background: rgba(10, 10, 10, .66); border-bottom-color: rgba(255, 255, 255, .1); }
 body .pg .pg-close { height: 36px; padding: 0 14px; border-radius: 999px; background: var(--g-fill); transition: background .3s; }
 body .pg .pg-close:hover { background: var(--g-fill-on); color: inherit; }
 body .pg.t-fitness .pg-close { background: rgba(255, 255, 255, .12); }
 body .pg.t-fitness .pg-close:hover { background: rgba(255, 255, 255, .22); }
 
-/* --- 첫 화면의 핵심 세 가지: 유리 알약 --- */
+/* --- 첫 화면의 핵심 세 가지: 얇은 테두리 알약 --- */
 body .pg .pg-facts { gap: 8px; margin-top: 30px; }
 body .pg .pg-facts li, body .pg.t-fitness .pg-facts li {
-  padding: 9px 18px; border: 0; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #fff;
-  background: var(--gd-bg); -webkit-backdrop-filter: var(--gd-blur); backdrop-filter: var(--gd-blur); box-shadow: var(--gd-edge);
+  padding: 8px 16px; border: 0; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #fff;
+  background: rgba(255, 255, 255, .12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .26);
 }
 body .pg .pg-facts li::before, body .pg .pg-facts li + li::before { display: none; }
 @media (max-width: 440px) {
   body .pg .pg-facts li, body .pg.t-fitness .pg-facts li { padding: 7px 12px; font-size: 12px; }
 }
 
-/* --- 구간 바탕: 흰색/회색 대신 색이 은은하게 번짐 --- */
-body .pg.t-about > section:nth-of-type(odd) {
-  background: radial-gradient(55% 60% at 100% 0%, rgba(170, 212, 246, .6) 0%, transparent 62%), radial-gradient(50% 55% at 0% 100%, rgba(255, 220, 194, .55) 0%, transparent 62%), #fbfcfe;
-}
-body .pg.t-about > section:nth-of-type(even) {
-  background: radial-gradient(55% 60% at 0% 0%, rgba(166, 214, 236, .65) 0%, transparent 62%), radial-gradient(50% 55% at 100% 100%, rgba(204, 198, 250, .46) 0%, transparent 62%), #f0f4fa;
-}
-body .pg.t-aesthetic > section {
-  background: radial-gradient(55% 60% at 100% 0%, rgba(190, 222, 196, .7) 0%, transparent 62%), radial-gradient(50% 55% at 0% 100%, rgba(244, 222, 204, .6) 0%, transparent 62%), #f6f8f4;
-}
-body .pg.t-fitness > section {
-  background: radial-gradient(70% 45% at 86% -6%, rgba(255, 110, 50, .24) 0%, transparent 60%), radial-gradient(60% 45% at 0% 100%, rgba(84, 112, 255, .16) 0%, transparent 60%), #070707 !important;
-}
-
-/* --- 사진: 모서리를 둥글게 --- */
-body .pg .about-img, body .pg .map, body .pg .fit-main, body .pg .fit-strip li { border-radius: 28px; }
+/* --- 사진: 모서리는 살짝만 --- */
+body .pg .about-img, body .pg .fac-img, body .pg .map, body .pg .fit-main, body .pg .fit-strip li { border-radius: 14px; }
 body .pg .loc-wrap.rv .map, body .pg .loc-wrap.rv.is-in .map { clip-path: none; }
-
-/* --- 월드스파: 세 가지 소개 · 시설 카드 · 순서 · 요금표 · 오시는 길 --- */
-body .pg .fac-grid { gap: 20px; }
-body .pg .fac { padding: 10px 10px 2px; border-radius: 32px; background: var(--card-bg); box-shadow: var(--card-shadow); }
-body .pg .fac-img { border-radius: 24px; }
-body .pg .fac-body { padding: 22px 18px 24px; }
-body .pg .charges { padding: 26px 30px 30px; border-radius: 32px; background: var(--card-bg); box-shadow: var(--card-shadow); }
-body .pg .priceGroup th, body .pg .priceGroup td { border-bottom-color: rgba(20, 30, 60, .08); }
-body .pg .priceGroup tbody tr:last-child th, body .pg .priceGroup tbody tr:last-child td { border-bottom: 0; }
-body .pg .loc-info { padding: 6px 26px; border-radius: 28px; background: var(--card-bg); box-shadow: var(--card-shadow); }
-body .pg .loc-info > div { border-bottom-color: rgba(20, 30, 60, .08); }
-body .pg .loc-info > div:last-child { border-bottom: 0; }
-body .pg .routine-list, body .pg .pillars, body .pg .aes-flow { border-top: 0; }
-body .pg .routine-list { padding: 6px; border-radius: 30px; background: var(--card-bg); box-shadow: var(--card-shadow); }
-body .pg .aes-note { width: fit-content; padding: 12px 24px; border-radius: 999px; background: var(--g-fill); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8); }
+body .pg.t-fitness .fit-strip { gap: 10px; }
 @media (min-width: 861px) {
-  body .pg .pillars { gap: 16px; margin-top: 72px; }
-  body .pg .pillars li, body .pg .pillars li + li, body .pg .aes-flow li, body .pg .aes-flow li + li {
-    padding: 28px 28px 26px; border: 0; border-radius: 28px;
-    background: var(--card-bg); box-shadow: var(--card-shadow);
-  }
-  body .pg .aes-flow { gap: 16px; }
-  body .pg .routine-list li, body .pg .routine-list li + li { padding: 24px 22px 22px; }
-  body .pg .routine-list li + li { border-left: 1px solid rgba(20, 30, 60, .08); }
-}
-@media (min-width: 861px) and (max-width: 1000px) {
-  body .pg .routine-list li:nth-child(4) { border-left: 0; }
-  body .pg .routine-list li:nth-child(n+4) { border-top: 1px solid rgba(20, 30, 60, .08); margin-top: 0; }
-}
-@media (max-width: 860px) {
-  body .pg .charges { padding: 16px 14px 20px; border-radius: 24px; }
-  body .pg .routine-list { padding: 4px 18px; border-radius: 24px; }
-  body .pg .routine-list li:last-child { border-bottom: 0; }
-  body .pg .pillars, body .pg .aes-flow { padding: 4px 20px; border-radius: 24px; background: var(--card-bg); box-shadow: var(--card-shadow); }
-  body .pg .pillars li:last-child, body .pg .aes-flow li:last-child { border-bottom: 0; }
-  body .pg .loc-info { padding: 4px 18px; border-radius: 24px; }
-  body .pg .about-img, body .pg .map, body .pg .fit-main, body .pg .fit-strip li { border-radius: 22px; }
+  body .pg.t-fitness .pg-hero .pg-hero-img, .st-fitness .st-bg > img { border-radius: 16px; }
 }
 
-/* --- 피트니스: 검은 유리 --- */
-body .pg.t-fitness .fit-points { margin-top: 36px; padding: 4px 24px; border-radius: 28px; background: var(--cardd-bg); box-shadow: var(--cardd-shadow); }
-body .pg.t-fitness .fit-points li:last-child { border-bottom: 0; }
-body .pg.t-fitness .fit-points li:hover { padding-left: 8px; background: none; }
-body .pg.t-fitness .fit-info { border-left: 0; border-radius: 24px; background: var(--cardd-bg); box-shadow: var(--cardd-shadow); }
-body .pg.t-fitness .fit-strip { gap: 14px; }
-@media (min-width: 861px) {
-  body .pg.t-fitness .pg-hero .pg-hero-img, .st-fitness .st-bg > img { border-radius: 26px; }
-}
+/* --- 요금표 · 안내 글 --- */
+body .pg .priceGroup th, body .pg .priceGroup td { border-bottom-color: var(--hair); }
+body .pg .aes-note { color: var(--h-muted); }
 
 /* ================= 휴대폰 전용 (js/mobile-intro.js) =================
    m-intro: 오프닝 재생 중. 화면을 고정하고 스크롤을 막음. 넘길 때마다 영상이 다음 장면까지 재생됨
@@ -571,16 +507,18 @@ html:has(body.m-intro:not(.pg-open)) { overflow: hidden; overscroll-behavior: no
 .hub-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 26px; }
 .hub-nav a {
   position: relative; display: grid; align-content: center; gap: 2px; min-width: 0; min-height: 68px; padding: 13px 38px 13px 18px; border-radius: 16px; text-align: left;
-  background: rgba(255, 255, 255, .66); box-shadow: inset 0 0 0 1px rgba(20, 37, 74, .1), inset 0 1px 0 #fff;
-  transition: background .3s, box-shadow .3s, transform .3s var(--ease);
+  /* 유리 버튼: 위는 밝고 아래로 비치는 바탕 + 안쪽 흰 테두리(빛 받는 모서리) + 바깥 가는 선 + 얕은 그림자 */
+  background: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .6));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .95), 0 0 0 1px rgba(20, 37, 74, .08), 0 10px 22px -16px rgba(20, 37, 74, .45);
+  transition: background .3s, box-shadow .3s, transform .45s var(--ease);
 }
 .hub-nav a::after { content: "→"; position: absolute; right: 16px; top: 50%; translate: 0 -50%; font-size: 15px; color: rgba(20, 37, 74, .38); transition: translate .3s var(--ease), color .3s; }
 .hub-nav b { font-size: 15.5px; font-weight: 650; letter-spacing: -.02em; color: var(--navy); white-space: nowrap; }
 .hub-nav small { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hub-nav a:hover { background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 37, 74, .24), 0 16px 30px -20px rgba(20, 37, 74, .5); transform: translateY(-1px); }
+.hub-nav a:hover { background: linear-gradient(180deg, #fff, rgba(255, 255, 255, .82)); box-shadow: inset 0 0 0 1px #fff, 0 0 0 1px rgba(20, 37, 74, .16), 0 18px 30px -18px rgba(20, 37, 74, .5); transform: translateY(-1px); }
 .hub-nav a:hover::after { translate: 4px -50%; color: var(--navy); }
-.hub-nav a:first-child { background: #1c3168; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
-.hub-nav a:first-child:hover { background: #24407f; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 16px 30px -18px rgba(20, 37, 74, .7); }
+.hub-nav a:first-child { background: linear-gradient(180deg, #2a4687, #18295c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 24px -14px rgba(20, 37, 74, .75); }
+.hub-nav a:first-child:hover { background: linear-gradient(180deg, #32509a, #1c3168); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 0 0 1px rgba(255, 255, 255, .1), 0 18px 30px -16px rgba(20, 37, 74, .8); }
 .hub-nav a:first-child b, .hub-nav a:first-child::after { color: #fff; }
 .hub-nav a:first-child small { color: rgba(255, 255, 255, .72); }
 
@@ -613,16 +551,12 @@ html:has(body.m-intro:not(.pg-open)) { overflow: hidden; overscroll-behavior: no
   .hub-hours li:nth-child(n+3) { border-top: 0; }
   .hub-hours strong { font-size: 17px; }
   .hh-n { font-size: 12px; }
-  /* 길잡이: 한 장의 목록으로 (이름은 왼쪽, 설명은 오른쪽) */
-  .hub-nav { display: block; margin-top: 18px; padding: 0 16px; border-radius: 18px; background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(20, 37, 74, .08), 0 18px 40px -30px rgba(20, 37, 74, .5); }
-  .hub-nav a, .hub-nav a:first-child, .hub-nav a:hover, .hub-nav a:first-child:hover {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 0 22px 0 2px; border-radius: 0; background: none; box-shadow: none; transform: none;
-  }
-  .hub-nav a + a { border-top: 1px solid rgba(20, 37, 74, .08); }
-  .hub-nav a::after, .hub-nav a:first-child::after { content: "›"; right: 2px; font-size: 20px; line-height: 1; color: rgba(20, 37, 74, .34); }
-  .hub-nav small { display: inline; font-size: 13px; }
-  .hub-nav b, .hub-nav a:first-child b { font-size: 15.5px; color: var(--navy); }
-  .hub-nav a:first-child small { color: var(--muted); }
+  /* 길잡이: 누르는 버튼. 첫 칸(둘러보기)은 한 줄 전체, 나머지는 두 칸씩 */
+  .hub-nav { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .hub-nav a { min-height: 62px; padding: 12px 34px 12px 16px; border-radius: 18px; }
+  .hub-nav a:first-child { grid-column: 1 / -1; min-height: 60px; }
+  .hub-nav a::after { right: 14px; }
+  .hub-nav small { display: block; font-size: 12px; }
 }
 /* 좁고 낮은 창(PC에서 창을 줄였을 때): 한 화면에 고정돼 있어서 넘치면 잘림 → 로고를 빼고 간격을 줄임.
    휴대폰(m-done)은 길이에 제한이 없으니 그대로 둠 */
@@ -631,7 +565,8 @@ html:has(body.m-intro:not(.pg-open)) { overflow: hidden; overscroll-behavior: no
   body:not(.m-done) .hub-hours { margin-top: 16px; }
   body:not(.m-done) .hub-hours li { padding-block: 10px 9px; }
   body:not(.m-done) .hub-nav { margin-top: 12px; }
-  body:not(.m-done) .hub-nav a, body:not(.m-done) .hub-nav a:first-child { min-height: 42px; }
+  body:not(.m-done) .hub-nav a, body:not(.m-done) .hub-nav a:first-child { min-height: 46px; padding-block: 8px; }
+  body:not(.m-done) .hub-nav small { display: none; }
 }
 
 /* 간편 화면(오프닝 없음) · 휴대폰에서 오프닝이 끝난 뒤: 화면에 꽉 차지 않아도 위에서부터 */
@@ -661,8 +596,8 @@ html:has(body.m-intro:not(.pg-open)) { overflow: hidden; overscroll-behavior: no
 /* --- 버튼 그림자를 얇게 (두꺼운 그림자는 가벼워 보임) --- */
 body .btn-blue, body .pg .btn-blue, body .btn-blue:hover, body .pg .btn-blue:hover { background: #1c3168; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
 body .btn-blue:hover, body .pg .btn-blue:hover { background: #24407f; filter: none; }
-body .btn-line, body .btn-line:hover { background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px rgba(20, 37, 74, .14); }
-body .btn-line:hover { background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 37, 74, .3); }
+body .btn-line, body .pg .btn-line, body .btn-line:hover, body .pg .btn-line:hover { background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px rgba(20, 37, 74, .14); }
+body .btn-line:hover, body .pg .btn-line:hover { background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 37, 74, .3); }
 
 /* --- 바닥글 (휴대폰): 아래 바로가기에 가려지지 않게, 줄 간격 정리 --- */
 .footer address span + span::before { content: "|"; margin: 0 .7em; opacity: .4; }   /* 항목 사이 구분 */
@@ -673,4 +608,38 @@ body .btn-line:hover { background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 37
   .footer { padding: 44px 0 calc(104px + env(safe-area-inset-bottom)); }
   .footer-logo { width: 84px; }
   .footer-links { flex-wrap: wrap; gap: 10px 20px; }
+}
+
+/* ================= 고급 기법 (깔끔한 톤은 그대로) =================
+   1) 누르는 느낌: 누르는 순간 빠르게 살짝 들어가고(0.08초), 손을 떼면 천천히 돌아옴
+   2) 빛이 스침: 버튼 위로 가는 빛 한 줄이 지나감 (올리거나 누를 때만. 계속 돌리면 무겁고 산만함)
+   3) 제목 등장: 제목이 아래에서 가려져 있다가 위로 드러남
+   4) 바탕의 깊이: 위에서 내려오는 빛 한 겹 (움직이지 않음) */
+
+/* 1) · 2) 길잡이 · 일반 버튼 · 큰 화면 버튼 · 인스타그램 버튼 */
+.hub-nav a, .btn, .st-go, .ig-btn { position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.hub-nav a::before, .btn::before, .st-go::before, .ig-btn::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%; background-position: 130% 0;
+  transition: opacity .3s;
+}
+.hub-nav a:hover::before, .btn:hover::before, .st-go:hover::before, .ig-btn:hover::before,
+.hub-nav a:active::before, .btn:active::before, .st-go:active::before, .ig-btn:active::before {
+  opacity: 1; background-position: -30% 0; transition: background-position .9s var(--ease), opacity .2s;
+}
+.hub-nav a:active, .btn:active, .ig-btn:active { transform: scale(.965); transition-duration: .08s; }
+.st-panel .st-go:active { transform: scale(.965); transition: transform .08s; }
+.hub-nav a:active { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .95), 0 0 0 1px rgba(20, 37, 74, .14), 0 3px 8px -6px rgba(20, 37, 74, .5); }
+.hub-nav a:first-child:active { box-shadow: inset 0 2px 6px rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+
+/* 3) 제목 등장 (.rv 가 화면에 들어오면 is-in 이 붙음: js/page/page.js) */
+.rv .h-lg, .rv .visit-addr { clip-path: inset(0 0 100% 0); transform: translateY(.45em); transition: clip-path 1s var(--ease) .12s, transform 1.1s var(--ease) .12s; }
+.rv.is-in .h-lg, .rv.is-in .visit-addr { clip-path: inset(-12% -6% -18% -6%); transform: none; }
+.basic .rv .h-lg, .basic .rv .visit-addr { clip-path: none; transform: none; }
+
+/* 4) 오늘의 월드스파: 위에서 내려오는 빛 + 아래에서 올라오는 물빛 (--aq: 바탕이 맺히는 만큼 같이 나타남) */
+.today::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--aq, 1);
+  background: radial-gradient(70% 46% at 50% -6%, #fff 0%, transparent 72%), radial-gradient(90% 48% at 50% 112%, rgba(176, 210, 228, .6) 0%, transparent 72%);
 }

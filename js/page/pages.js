@@ -1,5 +1,5 @@
-import { $, reduceMotion } from '../util.js?v=mxu5nbwc';
-import { smoothTo, setScroller } from '../inertia.js?v=mxu5nbwc';
+import { $, reduceMotion } from '../util.js?v=mxu5ybmv';
+import { smoothTo, setScroller } from '../inertia.js?v=mxu5ybmv';
 
 const WIPE = 'cubic-bezier(.7, 0, .2, 1)';
 

@@ -11,8 +11,8 @@
   body 클래스:  m-intro = 오프닝 재생 중,  m-cue = 넘기라는 안내 표시,  m-done = 오프닝 끝 (보통 스크롤)
   스타일은 css/guide.css "휴대폰 전용".
 */
-import { clamp, reduceMotion } from './util.js?v=mxu0yvoa';
-import { marks, virtual } from './intro/film.js?v=mxu0yvoa';
+import { clamp, reduceMotion } from './util.js?v=mxu1claj';
+import { marks, virtual } from './intro/film.js?v=mxu1claj';
 
 const FPS = 24;                    // 재생 속도 (1초에 넘기는 프레임 수). 줄이면 더 천천히
 const MIN_MS = 2600, MAX_MS = 5200; // 한 번 넘길 때 걸리는 시간의 범위

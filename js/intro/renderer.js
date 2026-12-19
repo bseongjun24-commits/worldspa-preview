@@ -9,8 +9,8 @@
       부유물        물속에서는 위로 떠오르고, 수직갱에서는 가운데서 바깥으로 지나감
       바닥의 빛     600m 쪽 빛이 숨 쉬듯 밝아졌다 어두워짐
 */
-import { clamp, smooth, isMobile, reduceMotion } from '../util.js?v=mxu8g2j1';
-import { SEQ, COUNT, LOOP, F } from './sequence.js?v=mxu8g2j1';
+import { clamp, smooth, isMobile, reduceMotion } from '../util.js?v=mxu8lipf';
+import { SEQ, COUNT, LOOP, F } from './sequence.js?v=mxu8lipf';
 
 const live = !reduceMotion;
 const R = Math.random;

@@ -1,11 +1,11 @@
-import { initInertia } from './inertia.js?v=mxu8g2j1';
-import { initStatus } from './page/status.js?v=mxu8g2j1';
-import { initPage } from './page/page.js?v=mxu8g2j1';
-import { initPages } from './page/pages.js?v=mxu8g2j1';
-import { initStory } from './page/story.js?v=mxu8g2j1';
-import { initIntro } from './intro/film.js?v=mxu8g2j1';
-import { initMobileIntro } from './mobile-intro.js?v=mxu8g2j1';
-import { initHeader } from './page/header.js?v=mxu8g2j1';
+import { initInertia } from './inertia.js?v=mxu8lipf';
+import { initStatus } from './page/status.js?v=mxu8lipf';
+import { initPage } from './page/page.js?v=mxu8lipf';
+import { initPages } from './page/pages.js?v=mxu8lipf';
+import { initStory } from './page/story.js?v=mxu8lipf';
+import { initIntro } from './intro/film.js?v=mxu8lipf';
+import { initMobileIntro } from './mobile-intro.js?v=mxu8lipf';
+import { initHeader } from './page/header.js?v=mxu8lipf';
 
 const body=document.body;
 // 연결 상태나 모션 설정에 따라 오프닝 없이 이용 안내부터 표시.

@@ -16,13 +16,13 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/base.css?v=mxu5bhae">
-<link rel="stylesheet" href="css/intro.css?v=mxu5bhae">
-<link rel="stylesheet" href="css/sections.css?v=mxu5bhae">
-<link rel="stylesheet" href="css/pages.css?v=mxu5bhae">
-<link rel="stylesheet" href="css/ui.css?v=mxu5bhae">
-<link rel="stylesheet" href="css/guide.css?v=mxu5bhae">
-<link rel="stylesheet" href="css/banner.css?v=mxu5bhae">
+<link rel="stylesheet" href="css/base.css?v=mxu5nbwc">
+<link rel="stylesheet" href="css/intro.css?v=mxu5nbwc">
+<link rel="stylesheet" href="css/sections.css?v=mxu5nbwc">
+<link rel="stylesheet" href="css/pages.css?v=mxu5nbwc">
+<link rel="stylesheet" href="css/ui.css?v=mxu5nbwc">
+<link rel="stylesheet" href="css/guide.css?v=mxu5nbwc">
+<link rel="stylesheet" href="css/banner.css?v=mxu5nbwc">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "DaySpa",
@@ -289,31 +289,29 @@
   <div class="today-pin">
   <section class="today" aria-labelledby="todayTitle">
     
-    <div class="wrap">
-      <div class="today-head rv">
-        <img class="today-logo" src="img/logo.webp" alt="WORLD SPA 월드스파" width="611" height="509">
-        <div>
-          <p class="kicker">오늘의 월드스파</p>
-          <h2 class="h-xl" id="todayTitle"><span id="todayState">이용 안내</span></h2>
-          <p class="today-sub" id="todaySub">부산 동구 초량동 · 지하 600m 천연 광천수</p>
-        </div>
-      </div>
-      <ul class="info-cards">
-        <li class="rv"><span class="ic-label">사우나</span><strong>05:00 – 24:00</strong><span class="ic-note">대인 1일 11,000원</span></li>
-        <li class="rv"><span class="ic-label">헬스</span><strong>05:00 – 23:00</strong><span class="ic-note">1일 8,000원</span></li>
-        <li class="rv"><span class="ic-label">정기휴무</span><strong>매월 마지막 수요일</strong><span class="ic-note" id="nextOff"></span></li>
-        <li class="rv"><span class="ic-label">입장 문의</span><strong><a href="tel:050713281230">0507-1328-1230</a></strong><span class="ic-note">부산 동구 홍곡로 22</span></li>
+    <div class="wrap hub">
+      <header class="hub-head rv">
+        <img class="hub-logo" src="img/logo.webp" alt="WORLD SPA 월드스파" width="611" height="509">
+        <p class="hub-eyebrow">오늘의 월드스파</p>
+        <h2 class="hub-title" id="todayTitle"><span id="todayState">이용 안내</span></h2>
+        <p class="hub-sub" id="todaySub">부산 동구 초량동 · 지하 600m 천연 광천수</p>
+      </header>
+      <!-- 이용 안내 4칸 -->
+      <ul class="hub-hours" aria-label="이용 안내">
+        <li class="rv"><span class="hh-k">사우나</span><strong>05:00 – 24:00</strong><span class="hh-n">대인 1일 11,000원</span></li>
+        <li class="rv"><span class="hh-k">헬스</span><strong>05:00 – 23:00</strong><span class="hh-n">1일 8,000원</span></li>
+        <li class="rv"><span class="hh-k">정기휴무</span><strong>매월 마지막 수요일</strong><span class="hh-n" id="nextOff"></span></li>
+        <li class="rv"><span class="hh-k">문의</span><strong><a href="tel:050713281230">0507-1328-1230</a></strong><span class="hh-n">부산 동구 홍곡로 22</span></li>
       </ul>
-      <div class="today-more rv">
-        <nav aria-label="월드스파 안내">
-          <a href="#about">월드스파 둘러보기</a>
-          <a href="#priceTitle">이용 요금</a>
-          <a href="#fitness">피트니스</a>
-          <a href="#aesthetic">에스테틱</a>
-          <a href="#visit">오시는 길</a>
-        </nav>
-        <noscript>이용 안내와 시설 사진을 보려면 자바스크립트를 켜 주세요. <a href="img/photos/rates.webp">요금표 보기</a></noscript>
-      </div>
+      <!-- 상세 페이지로 가는 길 (b = 이름, small = 한 줄 설명) -->
+      <nav class="hub-nav rv" aria-label="월드스파 안내">
+        <a href="#about"><b>월드스파 둘러보기</b><small>대욕장 · 사우나</small></a>
+        <a href="#priceTitle"><b>이용 요금</b><small>1일권 · 회원권</small></a>
+        <a href="#fitness"><b>피트니스</b><small>05:00 – 23:00</small></a>
+        <a href="#aesthetic"><b>에스테틱</b><small>with FORMA</small></a>
+        <a href="#visit"><b>오시는 길</b><small>초량역 3번 출구</small></a>
+      </nav>
+      <noscript>이용 안내와 시설 사진을 보려면 자바스크립트를 켜 주세요. <a href="img/photos/rates.webp">요금표 보기</a></noscript>
     </div>
   </section>
   </div>
@@ -363,21 +361,22 @@
 
   <!-- 홈 마무리: 오시는 길 · 이용 안내 → 바닥글 (예전엔 에스테틱 화면에서 페이지가 끝났음) -->
   <section class="home-end" aria-labelledby="endTitle">
-    <div class="wrap">
-      <header class="sec-head rv">
-        <h2 class="h-lg" id="endTitle">오시는 길 · 이용 안내</h2>
-      </header>
-      <dl class="end-grid rv">
-        <div><dt>주소</dt><dd>부산광역시 동구 홍곡로 22<br><span class="muted">초량동</span></dd></div>
+    <div class="wrap visit">
+      <div class="visit-main rv">
+        <p class="hub-eyebrow">오시는 길</p>
+        <h2 class="visit-addr" id="endTitle">부산 동구 홍곡로 22</h2>
+        <p class="visit-sub">초량동 · 1호선 초량역 3번 출구에서 걸어서 6분</p>
+        <p class="visit-cta">
+          <a class="btn btn-blue" href="https://map.naver.com/p/entry/place/2048558139" target="_blank" rel="noopener">네이버 지도로 길찾기 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-line" href="tel:050713281230">전화 0507-1328-1230</a>
+        </p>
+      </div>
+      <dl class="visit-list rv">
+        <div><dt>대중교통</dt><dd>1호선 초량역 3번 출구에서 419m</dd></div>
+        <div><dt>주차</dt><dd>무료 전용 주차장</dd></div>
         <div><dt>운영시간</dt><dd>사우나 05:00 – 24:00<br>헬스 05:00 – 23:00</dd></div>
         <div><dt>정기휴무</dt><dd>매월 마지막 수요일</dd></div>
-        <div><dt>교통 · 주차</dt><dd>1호선 초량역 3번 출구 419m<br><span class="muted">무료 전용 주차장</span></dd></div>
       </dl>
-      <p class="end-cta rv">
-        <a class="btn btn-blue" href="https://map.naver.com/p/entry/place/2048558139" target="_blank" rel="noopener">네이버 지도로 길찾기 <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-line" href="tel:050713281230">전화 문의 0507-1328-1230</a>
-        <a class="btn btn-line" href="#priceTitle">이용 요금 보기</a>
-      </p>
     </div>
   </section>
   <div id="homeFooter"></div>   <!-- 바닥글: js/page/page.js 가 #pgFooter 를 복사해 넣음 -->
@@ -643,8 +642,8 @@
         <img class="footer-logo" src="img/logo-white.webp" alt="WORLD SPA 월드스파" width="611" height="509">
         <div>
           <address>
-            월드스파 ㅣ 사우나 · 피트니스 · 에스테틱 with FORMA (오픈 예정)<br>
-            부산광역시 동구 홍곡로 22 (초량동) ㅣ TEL 0507-1328-1230
+            <p><span>월드스파</span><span>사우나 · 피트니스 · 에스테틱 with FORMA (오픈 예정)</span></p>
+            <p><span>부산광역시 동구 홍곡로 22 (초량동)</span><span class="nw">TEL 0507-1328-1230</span></p>
           </address>
           <p class="footer-links"><a href="#priceTitle">이용 요금</a><a href="#visit">오시는 길</a><a href="#top">오프닝 다시 보기 ↑</a></p>
           <p class="copy">© <span class="js-year">2026</span> WORLD SPA. All rights reserved.</p>
@@ -673,12 +672,12 @@
   // 파일을 더블클릭해서 열면(file:) 모듈을 못 불러오므로 한 파일로 묶은 preview.js 사용
   if (location.protocol === 'file:') {
     const x = document.createElement('script');
-    x.src = 'preview.js?v=mxu5bhae';
+    x.src = 'preview.js?v=mxu5nbwc';
     document.body.append(x);
   }
 </script>
-<script type="module">if (location.protocol !== 'file:') import('./js/main.js?v=mxu5bhae');</script>
-<script defer src="banner.js?v=mxu5bhae"></script>
-<script defer src="js/banner-view.js?v=mxu5bhae"></script>
+<script type="module">if (location.protocol !== 'file:') import('./js/main.js?v=mxu5nbwc');</script>
+<script defer src="banner.js?v=mxu5nbwc"></script>
+<script defer src="js/banner-view.js?v=mxu5nbwc"></script>
 </body>
 </html>

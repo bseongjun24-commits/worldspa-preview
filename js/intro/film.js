@@ -1,7 +1,7 @@
-import { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion } from '../util.js?v=mxu5bhae';
-import { inertiaTick, smoothTo } from '../inertia.js?v=mxu5bhae';
-import { loadSequence, frameAt, depthAt, F } from './sequence.js?v=mxu5bhae';
-import { createRenderer } from './renderer.js?v=mxu5bhae';
+import { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion } from '../util.js?v=mxu5nbwc';
+import { inertiaTick, smoothTo } from '../inertia.js?v=mxu5nbwc';
+import { loadSequence, frameAt, depthAt, F } from './sequence.js?v=mxu5nbwc';
+import { createRenderer } from './renderer.js?v=mxu5nbwc';
 
 const HOLD = 0.15;
 const REST = [0, 0.45, 0.45, 0.6];   // 장면마다 글이 다 나온 자리 (장면 안에서 0~1). 휴대폰은 여기서 멈춤
@@ -23,11 +23,11 @@ export function initIntro() {
   const depthEl = $('depth'), depthNum = $('depthNum'), hint = $('scrollHint');
 
   const todayPin = document.querySelector('.today-pin');
-  const headBits = [...document.querySelectorAll('.today .today-logo, .today .today-head .kicker')];
-  const todaySub = document.querySelector('.today .today-sub');
+  const headBits = [...document.querySelectorAll('.today .hub-logo, .today .hub-eyebrow')];
+  const todaySub = document.querySelector('.today .hub-sub');
   const titleEl = $('todayTitle');
-  const cardParts = [...document.querySelectorAll('.today .info-cards li, .today .today-more')];
-  const todayHead = document.querySelector('.today .today-head');
+  const cardParts = [...document.querySelectorAll('.today .hub-hours li, .today .hub-nav')];
+  const todayHead = document.querySelector('.today .hub-head');
   Object.assign(todayHead.style, { opacity: '1', filter: 'none', transform: 'none' });
 
   const L = {

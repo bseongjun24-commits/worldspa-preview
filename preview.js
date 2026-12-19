@@ -846,11 +846,11 @@ function initIntro() {
   const depthEl = $('depth'), depthNum = $('depthNum'), hint = $('scrollHint');
 
   const todayPin = document.querySelector('.today-pin');
-  const headBits = [...document.querySelectorAll('.today .today-logo, .today .today-head .kicker')];
-  const todaySub = document.querySelector('.today .today-sub');
+  const headBits = [...document.querySelectorAll('.today .hub-logo, .today .hub-eyebrow')];
+  const todaySub = document.querySelector('.today .hub-sub');
   const titleEl = $('todayTitle');
-  const cardParts = [...document.querySelectorAll('.today .info-cards li, .today .today-more')];
-  const todayHead = document.querySelector('.today .today-head');
+  const cardParts = [...document.querySelectorAll('.today .hub-hours li, .today .hub-nav')];
+  const todayHead = document.querySelector('.today .hub-head');
   Object.assign(todayHead.style, { opacity: '1', filter: 'none', transform: 'none' });
 
   const L = {
@@ -1169,7 +1169,7 @@ function initMobileIntro() {
   const body = document.body;
   const hint = document.getElementById('scrollHint');
   const pin = document.querySelector('.today-pin');
-  const hubParts = [...document.querySelectorAll('.today .today-head, .today .today-logo, .today .kicker, #todayTitle, #todaySub, .today .info-cards li, .today .today-more')];
+  const hubParts = [...document.querySelectorAll('.today .hub-head, .today .hub-logo, .today .hub-eyebrow, #todayTitle, #todaySub, .today .hub-hours li, .today .hub-nav')];
 
   /** 오프닝을 치우고 보통 스크롤로. enter: 오늘의 월드스파가 떠오르며 나타남 */
   function done(enter) {

@@ -9,12 +9,12 @@
 
 
 /* 링크 hover 밑줄 */
-.info-cards a, .loc-info a, .footer-links a {
+.loc-info a, .footer-links a {
   padding-bottom: 1px;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
   transition: background-size .4s var(--ease);
 }
-.info-cards a:hover, .loc-info a:hover, .footer-links a:hover { background-size: 100% 2px; }
+.loc-info a:hover, .footer-links a:hover { background-size: 100% 2px; }
 
 
 /* ---------- 허브: 오늘의 월드스파 ---------- */
@@ -29,53 +29,18 @@
 .today .rv { opacity: 0; transition: none; will-change: opacity, filter, transform; }
 .today > .wrap { position: relative; }
 .today::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--aqua-bg); opacity: var(--aq); } /* 물빛 바탕 */
-.today-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; } /* 로고 + 제목 */
-.today-logo { flex-shrink: 0; width: 104px; height: auto; }
-.today-sub { margin-top: 6px; color: var(--muted); }
-/* 제목 색: 영업 중 = 물빛 그라데이션 (물방울 글자 색이랑 맞춤), 휴무 = 빨강 */
-body:not([data-state="closed"]):not([data-state="off"]) #todayState {
-  background: linear-gradient(175deg, #6f9bd6 0%, #2d4a93 55%, #1f3672 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-body[data-state="closed"] #todayState, body[data-state="off"] #todayState { color: #c0533a; }
+/* 제목 색: 문을 닫았을 때만 차분한 벽돌색 */
+body[data-state="closed"] #todayState, body[data-state="off"] #todayState { color: #a8503a; }
 
 
 /* 오늘 정보 4칸 (운영시간/휴무/1일권/문의) */
-.info-cards {
-  display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 40px;
-}
 
 /* 선은 li 에 그림 - ul 에 그리면 물방울 모일 때 선만 먼저 보임 */
-.info-cards li {
-  display: flex; flex-direction: column;align-items: center; text-align: center; gap: 2px; padding: 18px 16px;
-  border-top: 1.5px solid var(--ink); border-bottom: 1px solid rgba(27, 36, 64, .14);
-}
-.info-cards li + li {  border-left: 1px solid rgba(27, 36, 64, .14); } /* 칸 사이 세로선 */
-.ic-label { font-size: 12.5px; font-weight: 600; color: var(--muted); } /* 운영시간 */
-.info-cards strong { font-size: 22px; font-weight: 700; letter-spacing: -.02em; } /* 05:00 – 24:00 */
-.ic-note { font-size: 13px; color: var(--muted); }
-.info-cards a { color: var(--blue); white-space: nowrap; }
 
 /* 월드스파 자세히 보기 (테두리 버튼) */
-.today-more { margin-top: 40px; text-align: center; }
 
 /* 태블릿 */
-@media (max-width: 1000px) {
-  .info-cards { grid-template-columns: repeat(2, 1fr); }
-  .info-cards li:nth-child(3) {  border-left: 0; }
-  .info-cards li:nth-child(n+3) { border-top: 0; }
-}
 /* 모바일 */
-@media (max-width: 860px) {
-  .today-head { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
-  .today-logo { width: 84px ; }
-  .info-cards li { padding: 14px 8px; }
-  .info-cards li:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .info-cards strong { font-size: 17px; }
-}
-@media (max-width: 400px) {
-  .info-cards strong { font-size: 15.5px; }
-}
 @media (prefers-reduced-motion: reduce) {
   .today::after { animation: none; }
   .today .rv { opacity: 1 !important; filter: none !important; transform: none !important; }
@@ -175,8 +140,6 @@ body[data-state="closed"] #todayState, body[data-state="off"] #todayState { colo
 .collab-fm { width: 210px; height: auto; }
 .collab-x { font-family: var(--serif); font-size: 34px; font-weight: 400; line-height: 1; color: rgba(31, 77, 58, .45); }
 .aes-head { max-width: 660px; margin: 0 auto 56px; text-align: center; }
-.aes-head .kicker { flex-wrap: wrap; justify-content: center; gap: 10px; color: var(--forma); }
-.aes-head .kicker i { font-family: var(--serif); font-size: 16px; letter-spacing: .02em; text-transform: none; }
 .aes-head .h-lg { font-family: "Noto Serif KR", var(--sans); font-weight: 700; color: var(--forma-deep); }
 .aes-head .lead { margin-left: auto; margin-right: auto; }
 
@@ -410,19 +373,7 @@ body[data-state="closed"] #todayState, body[data-state="off"] #todayState { colo
 /* ================= 홈 마무리: 오시는 길 · 이용 안내 =================
    어두운 큰 화면 3장 뒤에 다시 밝은 물빛 (오늘의 월드스파와 같은 바탕)으로 끝맺음 */
 .home-end { position: relative; z-index: 12; padding: 120px 0 110px; background: var(--aqua-bg); color: var(--ink); }
-.home-end .sec-head { margin-bottom: 44px; }
-.home-end .h-lg { font-family: "Noto Serif KR", var(--sans); font-weight: 500; letter-spacing: -.02em; }
-.end-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
-.end-grid > div { padding: 26px 24px 8px 0; }
-.end-grid > div + div { padding-left: 24px; border-left: 1px solid rgba(27, 36, 64, .12); }
-.end-grid dt { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--orange-deep); }
-.end-grid dd { margin-top: 10px; font-size: 17px; font-weight: 700; line-height: 1.6; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.end-grid .muted { font-size: 14px; font-weight: 500; color: var(--muted); }
-.end-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 44px; }
 #homeFooter { position: relative; z-index: 12; }
 @media (max-width: 860px) {
   .home-end { padding: 84px 0 80px; }
-  .end-grid { grid-template-columns: 1fr 1fr; }
-  .end-grid > div, .end-grid > div + div { padding: 20px 12px 16px 0; border-left: 0; border-bottom: 1px solid rgba(27, 36, 64, .12); }
-  .end-grid dd { font-size: 15px; }
 }

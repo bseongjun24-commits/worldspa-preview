@@ -184,7 +184,6 @@ body.pg-open .today > .wrap { transform: scale(.96); opacity: .5; }
 
 /* 구간 제목: 작은 영문 라벨 + 명조 제목 */
 .pg .sec-head { margin-bottom: 64px; }
-.pg .kicker { justify-content: center; gap: 14px; font-size: 11.5px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--h-acc); }
 .pg .h-lg { font-family: var(--serif-kr); font-weight: 500; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.5; letter-spacing: -.02em; color: var(--h-ink); }
 .pg .hl, .pg .h-lg strong { color: inherit; font-weight: inherit; }
 .pg .lead { font-size: 16px; line-height: 1.95; color: var(--h-muted); }

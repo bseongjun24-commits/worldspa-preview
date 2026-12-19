@@ -11,8 +11,8 @@
   body 클래스:  m-intro = 오프닝 재생 중,  m-cue = 넘기라는 안내 표시,  m-done = 오프닝 끝 (보통 스크롤)
   스타일은 css/guide.css "휴대폰 전용".
 */
-import { clamp, reduceMotion } from './util.js?v=mxu5bhae';
-import { marks, virtual } from './intro/film.js?v=mxu5bhae';
+import { clamp, reduceMotion } from './util.js?v=mxu5nbwc';
+import { marks, virtual } from './intro/film.js?v=mxu5nbwc';
 
 const FPS = 24;                    // 재생 속도 (1초에 넘기는 프레임 수). 줄이면 더 천천히
 const MIN_MS = 2600, MAX_MS = 5200; // 한 번 넘길 때 걸리는 시간의 범위
@@ -24,7 +24,7 @@ export function initMobileIntro() {
   const body = document.body;
   const hint = document.getElementById('scrollHint');
   const pin = document.querySelector('.today-pin');
-  const hubParts = [...document.querySelectorAll('.today .today-head, .today .today-logo, .today .kicker, #todayTitle, #todaySub, .today .info-cards li, .today .today-more')];
+  const hubParts = [...document.querySelectorAll('.today .hub-head, .today .hub-logo, .today .hub-eyebrow, #todayTitle, #todaySub, .today .hub-hours li, .today .hub-nav')];
 
   /** 오프닝을 치우고 보통 스크롤로. enter: 오늘의 월드스파가 떠오르며 나타남 */
   function done(enter) {

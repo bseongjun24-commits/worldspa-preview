@@ -386,14 +386,15 @@ body .cap .eyebrow { letter-spacing: .14em; }                 /* 오프닝 작�
 .pg.t-about .pg-title::before, .pg.t-about .pg-title::after, .pg.t-aesthetic .pg-title::before, .pg.t-aesthetic .pg-title::after { display: none; }
 
 /* ================= 유리 버튼 · 고급 배경 (애플 느낌) =================
-   유리 = 반투명 바탕 + 뒤 흐림(backdrop-filter) + 위쪽 가장자리의 가는 빛(inset) + 부드러운 그림자
+   유리 = 반투명 바탕 + 위쪽 가장자리의 가는 빛(inset) + 부드러운 그림자
+   뒤 흐림(backdrop-filter)은 무거워서, 뒤로 다른 내용이 지나가는 곳에만 씀: 아래 바로가기 · 페이지 위쪽 막대 · 사진 위 버튼
+   (은은한 그라데이션 위의 카드는 흐려도 똑같이 보여서 뺌. 카드마다 켜 두면 스크롤이 끊김)
    세 가지를 씀:  밝은 유리(밝은 바탕 위) / 어두운 유리(사진·검정 위) / 색 유리(주요 버튼) */
 :root {
   --g-bg: rgba(255, 255, 255, .5);        --g-bg-on: rgba(255, 255, 255, .8);
   --g-fill: rgba(116, 128, 160, .12);     --g-fill-on: rgba(116, 128, 160, .2);   /* 흰 바탕 위에서는 흰 유리가 안 보여서 옅은 회색 */
   --g-edge: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(255, 255, 255, .5), inset 0 -8px 14px -10px rgba(255, 255, 255, .9);
   --g-drop: 0 10px 30px -14px rgba(18, 36, 80, .35), 0 2px 6px -2px rgba(18, 36, 80, .14);
-  --g-blur: blur(18px) saturate(1.8);
   --gd-bg: rgba(255, 255, 255, .14);      --gd-bg-on: rgba(255, 255, 255, .26);
   --gd-edge: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 -8px 14px -10px rgba(255, 255, 255, .32);
   --gd-drop: 0 12px 32px -14px rgba(0, 0, 0, .6);
@@ -411,7 +412,7 @@ body .cap .eyebrow { letter-spacing: .14em; }                 /* 오프닝 작�
 /* --- 오늘의 월드스파: 정보 4칸을 유리판 한 장에 --- */
 .today .info-cards {
   padding: 4px 6px; border-radius: 28px; opacity: var(--aq, 1);   /* --aq: 바탕이 맺히는 만큼 같이 나타남 */
-  background: rgba(255, 255, 255, .44); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  background: rgba(255, 255, 255, .44);
   box-shadow: var(--g-edge), 0 28px 60px -34px rgba(18, 36, 80, .4);
 }
 .today .info-cards li { border-top: 0; border-bottom: 0; padding-block: 20px; }
@@ -429,7 +430,7 @@ body .cap .eyebrow { letter-spacing: .14em; }                 /* 오프닝 작�
 .today-more nav { gap: 10px; }
 .today-more nav a, .today-more nav a:first-child {
   border: 0; border-radius: 999px; padding: 13px 24px; color: #16306b; letter-spacing: -.01em;
-  background: var(--g-bg); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  background: var(--g-bg);
   box-shadow: var(--g-edge), var(--g-drop);
   transition: background .3s, transform .3s var(--ease), box-shadow .3s;
 }
@@ -459,7 +460,6 @@ body .cap .eyebrow { letter-spacing: .14em; }                 /* 오프닝 작�
 /* --- 일반 버튼 (길찾기 · 전화 · 요금) --- */
 body .btn, body .pg .btn {
   border: 0; border-radius: 999px; padding: 14px 26px; font-weight: 650; letter-spacing: -.01em;
-  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
 }
 body .btn-blue, body .pg .btn-blue, body .btn-blue:hover, body .pg .btn-blue:hover { color: #fff; background: var(--gt-bg); box-shadow: var(--gt-edge), var(--g-drop); }
 body .btn-blue:hover { filter: brightness(1.1); }
@@ -472,7 +472,7 @@ body .btn:hover { transform: translateY(-1px); }
 /* --- 아래 바로가기 막대 --- */
 body #quick, body.pg-open #quick {
   background: rgba(250, 252, 255, .78); color: #102545;   /* 어두운 화면 위에서도 글자가 읽히게 조금 진하게 */
-  -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
   box-shadow: var(--g-edge), 0 14px 36px -14px rgba(16, 32, 70, .42), 0 2px 8px -3px rgba(16, 32, 70, .18);
 }
 body.pg-open #quick { background: rgba(250, 252, 255, .82); }
@@ -541,14 +541,13 @@ body #quick .q-call, body.pg-open #quick .q-call { background: var(--gt-bg); col
    밝은 페이지(월드스파·에스테틱) = 흰 유리 / 피트니스 = 검은 유리 */
 :root {
   --card-bg: rgba(255, 255, 255, .58);
-  --card-blur: blur(22px) saturate(1.7);
   --card-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(255, 255, 255, .55), 0 30px 60px -38px rgba(18, 36, 80, .4), 0 2px 8px -4px rgba(18, 36, 80, .1);
   --cardd-bg: rgba(255, 255, 255, .06);
   --cardd-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px -36px rgba(0, 0, 0, .85);
 }
 
 /* --- 위쪽 막대 · 닫기 --- */
-body .pg .pg-bar { background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8); border-bottom: 1px solid rgba(20, 30, 60, .08); }
+body .pg .pg-bar { background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); border-bottom: 1px solid rgba(20, 30, 60, .08); }
 body .pg.t-fitness .pg-bar { background: rgba(10, 10, 10, .6); border-bottom-color: rgba(255, 255, 255, .1); }
 body .pg .pg-close { height: 36px; padding: 0 14px; border-radius: 999px; background: var(--g-fill); transition: background .3s; }
 body .pg .pg-close:hover { background: var(--g-fill-on); color: inherit; }
@@ -586,23 +585,23 @@ body .pg .loc-wrap.rv .map, body .pg .loc-wrap.rv.is-in .map { clip-path: none; 
 
 /* --- 월드스파: 세 가지 소개 · 시설 카드 · 순서 · 요금표 · 오시는 길 --- */
 body .pg .fac-grid { gap: 20px; }
-body .pg .fac { padding: 10px 10px 2px; border-radius: 32px; background: var(--card-bg); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); box-shadow: var(--card-shadow); }
+body .pg .fac { padding: 10px 10px 2px; border-radius: 32px; background: var(--card-bg); box-shadow: var(--card-shadow); }
 body .pg .fac-img { border-radius: 24px; }
 body .pg .fac-body { padding: 22px 18px 24px; }
-body .pg .charges { padding: 26px 30px 30px; border-radius: 32px; background: var(--card-bg); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); box-shadow: var(--card-shadow); }
+body .pg .charges { padding: 26px 30px 30px; border-radius: 32px; background: var(--card-bg); box-shadow: var(--card-shadow); }
 body .pg .priceGroup th, body .pg .priceGroup td { border-bottom-color: rgba(20, 30, 60, .08); }
 body .pg .priceGroup tbody tr:last-child th, body .pg .priceGroup tbody tr:last-child td { border-bottom: 0; }
-body .pg .loc-info { padding: 6px 26px; border-radius: 28px; background: var(--card-bg); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); box-shadow: var(--card-shadow); }
+body .pg .loc-info { padding: 6px 26px; border-radius: 28px; background: var(--card-bg); box-shadow: var(--card-shadow); }
 body .pg .loc-info > div { border-bottom-color: rgba(20, 30, 60, .08); }
 body .pg .loc-info > div:last-child { border-bottom: 0; }
 body .pg .routine-list, body .pg .pillars, body .pg .aes-flow { border-top: 0; }
-body .pg .routine-list { padding: 6px; border-radius: 30px; background: var(--card-bg); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); box-shadow: var(--card-shadow); }
+body .pg .routine-list { padding: 6px; border-radius: 30px; background: var(--card-bg); box-shadow: var(--card-shadow); }
 body .pg .aes-note { width: fit-content; padding: 12px 24px; border-radius: 999px; background: var(--g-fill); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8); }
 @media (min-width: 861px) {
   body .pg .pillars { gap: 16px; margin-top: 72px; }
   body .pg .pillars li, body .pg .pillars li + li, body .pg .aes-flow li, body .pg .aes-flow li + li {
     padding: 28px 28px 26px; border: 0; border-radius: 28px;
-    background: var(--card-bg); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); box-shadow: var(--card-shadow);
+    background: var(--card-bg); box-shadow: var(--card-shadow);
   }
   body .pg .aes-flow { gap: 16px; }
   body .pg .routine-list li, body .pg .routine-list li + li { padding: 24px 22px 22px; }
@@ -623,11 +622,35 @@ body .pg .aes-note { width: fit-content; padding: 12px 24px; border-radius: 999p
 }
 
 /* --- 피트니스: 검은 유리 --- */
-body .pg.t-fitness .fit-points { margin-top: 36px; padding: 4px 24px; border-radius: 28px; background: var(--cardd-bg); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--cardd-shadow); }
+body .pg.t-fitness .fit-points { margin-top: 36px; padding: 4px 24px; border-radius: 28px; background: var(--cardd-bg); box-shadow: var(--cardd-shadow); }
 body .pg.t-fitness .fit-points li:last-child { border-bottom: 0; }
 body .pg.t-fitness .fit-points li:hover { padding-left: 8px; background: none; }
-body .pg.t-fitness .fit-info { border-left: 0; border-radius: 24px; background: var(--cardd-bg); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--cardd-shadow); }
+body .pg.t-fitness .fit-info { border-left: 0; border-radius: 24px; background: var(--cardd-bg); box-shadow: var(--cardd-shadow); }
 body .pg.t-fitness .fit-strip { gap: 14px; }
 @media (min-width: 861px) {
   body .pg.t-fitness .pg-hero .pg-hero-img, .st-fitness .st-bg > img { border-radius: 26px; }
+}
+
+/* ================= 터치 스크롤: 한 번 넘기면 한 장면씩 =================
+   휴대폰은 손가락을 튕기면 스크롤이 멀리 날아가서, 장면이 휙 지나가고 조금만 움직여도 화면이 바뀜.
+   → 장면마다 "멈추는 자리"를 두고(scroll-snap), 한 번 넘길 때 다음 자리에서 반드시 멈추게 함 (scroll-snap-stop: always).
+   PC(마우스 휠)는 js/inertia.js · js/page/story.js 가 같은 일을 하므로 터치 기기에만 적용.
+   끄려면 아래 html 규칙 한 줄만 지우면 됨. */
+.snap { position: absolute; left: 0; top: calc(var(--i, 0) * 100vh); width: 1px; height: 100vh; pointer-events: none; }
+@media (pointer: coarse) {
+  html:has(body.active-site:not(.basic):not(.pg-open)) { scroll-snap-type: y mandatory; }
+  /* 오프닝 장면: 글이 다 나온 자리 (--stop: 장면 안에서의 위치 0~1). 첫 화면은 맨 위, 마지막(600m)은 바닥 가까이 */
+  .film { position: relative; --stop: .45; }
+  .film::before {
+    content: ""; position: absolute; left: 0; top: calc((var(--h) - 100vh) * var(--stop)); width: 1px; height: 100vh; pointer-events: none;
+    scroll-snap-align: start; scroll-snap-stop: always;
+  }
+  #top { --stop: 0; }
+  .film:last-child { --stop: .6; }
+  /* 오늘의 월드스파: 내용이 다 나온 자리 (구간의 맨 끝) */
+  .today-pin { position: relative; }
+  .today-pin::after { content: ""; position: absolute; left: 0; bottom: 0; width: 1px; height: 100vh; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
+  /* 큰 화면 3장, 홈 마무리, 바닥글 */
+  .snap, .home-end { scroll-snap-align: start; scroll-snap-stop: always; }
+  #homeFooter { scroll-snap-align: end; }
 }

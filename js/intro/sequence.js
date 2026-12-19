@@ -51,22 +51,58 @@ export function loadSequence() {
     else loopImgs[key - COUNT] = frame;
   }
 
-  // 반복 재생 때 같은 파일을 다시 받지 않도록 압축본만 보관한다.
+  const urlOf = (key) => SEQ.dir + (key < COUNT ? 'f_' + pad4(SEQ.first + key * SEQ.step) : 'h_' + pad4(key - COUNT + 1)) + '.webp';
+
+  // 압축본(blob) 받기. 한 번 받은 것은 sources 에 두고 다시 받지 않는다. 받는 중인 것도 기억해서 두 번 요청하지 않는다.
+  const fetching = new Map();
+  function getBlob(key, low) {
+    if (sources.has(key)) return Promise.resolve(sources.get(key));
+    let p = fetching.get(key);
+    if (!p) {
+      p = fetch(urlOf(key), low ? { priority: 'low' } : undefined)
+        .then((r) => { if (!r.ok) throw new Error(urlOf(key)); return r.blob(); })
+        .then((b) => { sources.set(key, b); return b; })
+        .finally(() => { fetching.delete(key); preload(); });
+      fetching.set(key, p);
+    }
+    return p;
+  }
+
+  /*
+    미리 받기
+    전에는 스크롤이 닿은 프레임만 그때그때 받아서, 인터넷으로 볼 때 받는 동안 화면이 못 따라오고 끊겼다.
+    지금은 스크롤 위치보다 앞쪽 프레임의 압축본을 미리 받아 둔다 (닿았을 때는 풀기만 하면 됨).
+    오프닝을 벗어나면(홈으로 건너뜀 · 페이지 열림) 멈춘다 → 안 본 영상은 내려받지 않아 데이터를 아낀다.
+  */
+  const PRE = location.protocol === 'file:' ? 0 : isMobile ? 3 : 4;   // 동시에 미리 받는 개수
+  let preOn = true;
+  function nextToFetch() {
+    const need = (key) => !sources.has(key) && !fetching.has(key) && !failed.has(key);
+    const i = Math.max(previous, 0);
+    if (i <= 3 && loop >= 0) {   // 첫 화면에 있을 땐 반복 물결부터
+      for (let d = 0; d < LOOP.n; d += LOOP.step) { const key = COUNT + (loop + d) % LOOP.n; if (need(key)) return key; }
+    }
+    for (let k = i + 1; k < COUNT; k++) if (need(k)) return k;   // 앞쪽(아직 안 본 쪽) 먼저
+    for (let k = i - 1; k >= 0; k--) if (need(k)) return k;
+    return -1;
+  }
+  function preload() {
+    if (!PRE || !preOn) return;
+    while (fetching.size < PRE) {
+      const key = nextToFetch();
+      if (key < 0) return;
+      getBlob(key, true).catch(() => failed.add(key));
+    }
+  }
+
   async function decode(key) {
-    const name = key < COUNT ? 'f_' + pad4(SEQ.first + key * SEQ.step) : 'h_' + pad4(key - COUNT + 1);
-    const url = SEQ.dir + name + '.webp';
     if (location.protocol === 'file:') {
       const frame = new Image();
-      frame.src = url;
+      frame.src = urlOf(key);
       await frame.decode();
       return frame;
     }
-    if (!sources.has(key)) {
-      const r = await fetch(url);
-      if (!r.ok) throw new Error(url);
-      sources.set(key, await r.blob());
-    }
-    const blob = sources.get(key);
+    const blob = await getBlob(key);
     if (canBitmap) return createImageBitmap(blob);
     const frame = new Image();
     const objectURL = URL.createObjectURL(blob);
@@ -139,9 +175,12 @@ export function loadSequence() {
     if (i > 3) for (let a = 0; a < COUNT; a += 30) next.add(a);
     if (i > 3) next.add(COUNT - 1);
     replace(next);
+    preOn = true;
+    preload();
   }
 
   function suspend() {
+    preOn = false;
     if (!wanted.size) return;
     previous = loop = -1;
     replace(new Set());

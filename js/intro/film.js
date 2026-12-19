@@ -1,9 +1,10 @@
-import { $, clamp, clamp01, smooth, ease, reduceMotion } from '../util.js';
+import { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion } from '../util.js';
 import { inertiaTick, smoothTo } from '../inertia.js';
 import { loadSequence, frameAt, depthAt, F } from './sequence.js';
 import { createRenderer } from './renderer.js';
 
 const HOLD = 0.15;
+const touch = matchMedia('(pointer: coarse)').matches;   // 손가락으로 스크롤하는 기기
 
 export const marks = { deep: 0, hub: 0 };
 
@@ -76,7 +77,8 @@ export function initIntro() {
     el._o = key;
     el.style.opacity = o.toFixed(3);
     el.style.transform = `translate3d(0, ${((1 - o) * 28 * dir + drift).toFixed(1)}px, 0)`;
-    el.style.filter = o > 0.995 || o < 0.005 ? 'none' : `blur(${((1 - o) * 8).toFixed(1)}px)`;
+    // 글자 흐림은 휴대폰에서 무거워서 뺌 (투명도와 움직임만)
+    el.style.filter = isMobile || o > 0.995 || o < 0.005 ? 'none' : `blur(${((1 - o) * 8).toFixed(1)}px)`;
   }
 
   function updateCaptions(y, now) {
@@ -128,7 +130,7 @@ export function initIntro() {
     el.classList.toggle(name, on);
   }
 
-  let last = performance.now(), lastY = -1, captionsUntil = 0, depthShown = -1;
+  let last = performance.now(), lastY = -1, captionsUntil = 0, depthShown = -1, yv = scrollY;
 
   function frame(now) {
     if (document.body.classList.contains('basic')) { seq.suspend(); return; }
@@ -137,7 +139,10 @@ export function initIntro() {
     const dt = Math.min((now - last) / 1000, 0.1);
     last = now;
 
-    const y = scrollY;
+    // 터치 스크롤은 손가락을 그대로 따라가서 화면이 휙휙 바뀐다 → 화면은 스크롤을 조금 늦게, 부드럽게 따라감 (PC 휠의 관성과 같은 느낌)
+    const yr = scrollY;
+    if (touch) { yv += (yr - yv) * (1 - Math.exp(-dt * 7)); if (Math.abs(yr - yv) < 0.5) yv = yr; } else yv = yr;
+    const y = yv;
     const cam = camAt(y);
     const b = clamp01((y - L.fadeStart) / Math.max(1, L.fadeEnd - L.fadeStart));
     const r = clamp01((y - L.revA) / Math.max(1, L.revB - L.revA));

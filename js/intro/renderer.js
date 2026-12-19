@@ -51,10 +51,15 @@ export function createRenderer(canvas, seq) {
     }, { passive: true });
   }
 
+  let fitW = 0, fitH = 0;
   function fit() {
     const cw = document.documentElement.clientWidth, chh = innerHeight;
-    const r = Math.min(1, 1440 / Math.max(cw, chh)) * Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 1);
-    if (canvas.width === Math.round(cw * r) && canvas.height === Math.round(chh * r)) return;
+    // 휴대폰은 스크롤할 때 주소창이 들어갔다 나오며 높이가 계속 바뀐다. 그때마다 캔버스를 다시 만들면 끊기므로, 폭이 바뀌거나 높이가 크게 바뀔 때만
+    if (cw === fitW && Math.abs(chh - fitH) < 160) return;
+    fitW = cw; fitH = chh;
+    // 프레임 원본(1280x720)보다 크게 그려도 선명해지지 않는다 → 원본이 화면을 덮는 크기까지만 그림
+    // (휴대폰 세로 화면: 전에는 585x1266 으로 그렸고 지금은 333x720. 그릴 픽셀이 1/3)
+    const r = Math.min(devicePixelRatio || 1, 1 / Math.max(cw / 1280, chh / 720));
     W = canvas.width = buf.width = Math.round(cw * r);
     H = canvas.height = buf.height = Math.round(chh * r);
   }
@@ -101,7 +106,7 @@ export function createRenderer(canvas, seq) {
     const under = smooth(f, 150, 158) * (1 - smooth(f, 192, 204));
     if (surf < 0.01 && under < 0.01) return;
     const top = Math.round(H * (surf > 0.5 ? 0.5 - 0.22 * smooth(f, 90, 150) : 0));   // 일렁임이 시작되는 높이 (수평선 아래)
-    const step = isMobile ? 5 : 3, k = W / 1280;
+    const step = isMobile ? 6 : 4, k = Math.max(W / 1280, H / 720);   // k: 원본 대비 그려지는 배율
     for (let y = top; y < H; y += step) {
       const d = (y - top) / (H - top);
       // 위아래로 밀기 = 물결이 솟았다 꺼짐, 좌우로 밀기 = 빛줄기가 흔들림
@@ -115,7 +120,7 @@ export function createRenderer(canvas, seq) {
 
   /** 프레임 위에 얹는 살아 있는 것들 */
   function overlays(f, dt) {
-    const k = W / 1280;
+    const k = Math.max(W / 1280, H / 720), IW = Math.max(W, H * 16 / 9);   // IW: 화면을 덮은 영상의 폭 (세로 화면에서는 화면보다 넓음)
     ctx.globalCompositeOperation = 'lighter';
 
     // 햇빛 반짝임 (수면 위): 해가 비친 길을 따라 깜빡임
@@ -127,7 +132,7 @@ export function createRenderer(canvas, seq) {
         if (fl < 0.55) continue;
         const v = Math.pow(g.v, 1.4);
         const y = (hz + 0.03 + (1 - hz - 0.03) * v) * H;
-        const x = (0.5 + (g.u - 0.5) * (0.035 + 0.11 * v)) * W;
+        const x = W / 2 + (g.u - 0.5) * (0.035 + 0.11 * v) * IW;
         const s = (2.5 + 7 * v) * g.s * k;
         ctx.globalAlpha = gl * (fl - 0.55) * 2 * 0.85;
         ctx.drawImage(warm, x - s, y - s * 0.55, s * 2, s * 1.1);

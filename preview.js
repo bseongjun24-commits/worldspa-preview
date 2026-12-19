@@ -447,22 +447,58 @@ function loadSequence() {
     else loopImgs[key - COUNT] = frame;
   }
 
-  // 반복 재생 때 같은 파일을 다시 받지 않도록 압축본만 보관한다.
+  const urlOf = (key) => SEQ.dir + (key < COUNT ? 'f_' + pad4(SEQ.first + key * SEQ.step) : 'h_' + pad4(key - COUNT + 1)) + '.webp';
+
+  // 압축본(blob) 받기. 한 번 받은 것은 sources 에 두고 다시 받지 않는다. 받는 중인 것도 기억해서 두 번 요청하지 않는다.
+  const fetching = new Map();
+  function getBlob(key, low) {
+    if (sources.has(key)) return Promise.resolve(sources.get(key));
+    let p = fetching.get(key);
+    if (!p) {
+      p = fetch(urlOf(key), low ? { priority: 'low' } : undefined)
+        .then((r) => { if (!r.ok) throw new Error(urlOf(key)); return r.blob(); })
+        .then((b) => { sources.set(key, b); return b; })
+        .finally(() => { fetching.delete(key); preload(); });
+      fetching.set(key, p);
+    }
+    return p;
+  }
+
+  /*
+    미리 받기
+    전에는 스크롤이 닿은 프레임만 그때그때 받아서, 인터넷으로 볼 때 받는 동안 화면이 못 따라오고 끊겼다.
+    지금은 스크롤 위치보다 앞쪽 프레임의 압축본을 미리 받아 둔다 (닿았을 때는 풀기만 하면 됨).
+    오프닝을 벗어나면(홈으로 건너뜀 · 페이지 열림) 멈춘다 → 안 본 영상은 내려받지 않아 데이터를 아낀다.
+  */
+  const PRE = location.protocol === 'file:' ? 0 : isMobile ? 3 : 4;   // 동시에 미리 받는 개수
+  let preOn = true;
+  function nextToFetch() {
+    const need = (key) => !sources.has(key) && !fetching.has(key) && !failed.has(key);
+    const i = Math.max(previous, 0);
+    if (i <= 3 && loop >= 0) {   // 첫 화면에 있을 땐 반복 물결부터
+      for (let d = 0; d < LOOP.n; d += LOOP.step) { const key = COUNT + (loop + d) % LOOP.n; if (need(key)) return key; }
+    }
+    for (let k = i + 1; k < COUNT; k++) if (need(k)) return k;   // 앞쪽(아직 안 본 쪽) 먼저
+    for (let k = i - 1; k >= 0; k--) if (need(k)) return k;
+    return -1;
+  }
+  function preload() {
+    if (!PRE || !preOn) return;
+    while (fetching.size < PRE) {
+      const key = nextToFetch();
+      if (key < 0) return;
+      getBlob(key, true).catch(() => failed.add(key));
+    }
+  }
+
   async function decode(key) {
-    const name = key < COUNT ? 'f_' + pad4(SEQ.first + key * SEQ.step) : 'h_' + pad4(key - COUNT + 1);
-    const url = SEQ.dir + name + '.webp';
     if (location.protocol === 'file:') {
       const frame = new Image();
-      frame.src = url;
+      frame.src = urlOf(key);
       await frame.decode();
       return frame;
     }
-    if (!sources.has(key)) {
-      const r = await fetch(url);
-      if (!r.ok) throw new Error(url);
-      sources.set(key, await r.blob());
-    }
-    const blob = sources.get(key);
+    const blob = await getBlob(key);
     if (canBitmap) return createImageBitmap(blob);
     const frame = new Image();
     const objectURL = URL.createObjectURL(blob);
@@ -535,9 +571,12 @@ function loadSequence() {
     if (i > 3) for (let a = 0; a < COUNT; a += 30) next.add(a);
     if (i > 3) next.add(COUNT - 1);
     replace(next);
+    preOn = true;
+    preload();
   }
 
   function suspend() {
+    preOn = false;
     if (!wanted.size) return;
     previous = loop = -1;
     replace(new Set());
@@ -622,10 +661,15 @@ function createRenderer(canvas, seq) {
     }, { passive: true });
   }
 
+  let fitW = 0, fitH = 0;
   function fit() {
     const cw = document.documentElement.clientWidth, chh = innerHeight;
-    const r = Math.min(1, 1440 / Math.max(cw, chh)) * Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 1);
-    if (canvas.width === Math.round(cw * r) && canvas.height === Math.round(chh * r)) return;
+    // 휴대폰은 스크롤할 때 주소창이 들어갔다 나오며 높이가 계속 바뀐다. 그때마다 캔버스를 다시 만들면 끊기므로, 폭이 바뀌거나 높이가 크게 바뀔 때만
+    if (cw === fitW && Math.abs(chh - fitH) < 160) return;
+    fitW = cw; fitH = chh;
+    // 프레임 원본(1280x720)보다 크게 그려도 선명해지지 않는다 → 원본이 화면을 덮는 크기까지만 그림
+    // (휴대폰 세로 화면: 전에는 585x1266 으로 그렸고 지금은 333x720. 그릴 픽셀이 1/3)
+    const r = Math.min(devicePixelRatio || 1, 1 / Math.max(cw / 1280, chh / 720));
     W = canvas.width = buf.width = Math.round(cw * r);
     H = canvas.height = buf.height = Math.round(chh * r);
   }
@@ -672,7 +716,7 @@ function createRenderer(canvas, seq) {
     const under = smooth(f, 150, 158) * (1 - smooth(f, 192, 204));
     if (surf < 0.01 && under < 0.01) return;
     const top = Math.round(H * (surf > 0.5 ? 0.5 - 0.22 * smooth(f, 90, 150) : 0));   // 일렁임이 시작되는 높이 (수평선 아래)
-    const step = isMobile ? 5 : 3, k = W / 1280;
+    const step = isMobile ? 6 : 4, k = Math.max(W / 1280, H / 720);   // k: 원본 대비 그려지는 배율
     for (let y = top; y < H; y += step) {
       const d = (y - top) / (H - top);
       // 위아래로 밀기 = 물결이 솟았다 꺼짐, 좌우로 밀기 = 빛줄기가 흔들림
@@ -686,7 +730,7 @@ function createRenderer(canvas, seq) {
 
   /** 프레임 위에 얹는 살아 있는 것들 */
   function overlays(f, dt) {
-    const k = W / 1280;
+    const k = Math.max(W / 1280, H / 720), IW = Math.max(W, H * 16 / 9);   // IW: 화면을 덮은 영상의 폭 (세로 화면에서는 화면보다 넓음)
     ctx.globalCompositeOperation = 'lighter';
 
     // 햇빛 반짝임 (수면 위): 해가 비친 길을 따라 깜빡임
@@ -698,7 +742,7 @@ function createRenderer(canvas, seq) {
         if (fl < 0.55) continue;
         const v = Math.pow(g.v, 1.4);
         const y = (hz + 0.03 + (1 - hz - 0.03) * v) * H;
-        const x = (0.5 + (g.u - 0.5) * (0.035 + 0.11 * v)) * W;
+        const x = W / 2 + (g.u - 0.5) * (0.035 + 0.11 * v) * IW;
         const s = (2.5 + 7 * v) * g.s * k;
         ctx.globalAlpha = gl * (fl - 0.55) * 2 * 0.85;
         ctx.drawImage(warm, x - s, y - s * 0.55, s * 2, s * 1.1);
@@ -776,12 +820,13 @@ function createRenderer(canvas, seq) {
 
 return {createRenderer};})();
 mods["js/intro/film.js"]=(()=>{
-const { $, clamp, clamp01, smooth, ease, reduceMotion }=mods["js/util.js"];
+const { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion }=mods["js/util.js"];
 const { inertiaTick, smoothTo }=mods["js/inertia.js"];
 const { loadSequence, frameAt, depthAt, F }=mods["js/intro/sequence.js"];
 const { createRenderer }=mods["js/intro/renderer.js"];
 
 const HOLD = 0.15;
+const touch = matchMedia('(pointer: coarse)').matches;   // 손가락으로 스크롤하는 기기
 
 const marks = { deep: 0, hub: 0 };
 
@@ -854,7 +899,8 @@ function initIntro() {
     el._o = key;
     el.style.opacity = o.toFixed(3);
     el.style.transform = `translate3d(0, ${((1 - o) * 28 * dir + drift).toFixed(1)}px, 0)`;
-    el.style.filter = o > 0.995 || o < 0.005 ? 'none' : `blur(${((1 - o) * 8).toFixed(1)}px)`;
+    // 글자 흐림은 휴대폰에서 무거워서 뺌 (투명도와 움직임만)
+    el.style.filter = isMobile || o > 0.995 || o < 0.005 ? 'none' : `blur(${((1 - o) * 8).toFixed(1)}px)`;
   }
 
   function updateCaptions(y, now) {
@@ -906,7 +952,7 @@ function initIntro() {
     el.classList.toggle(name, on);
   }
 
-  let last = performance.now(), lastY = -1, captionsUntil = 0, depthShown = -1;
+  let last = performance.now(), lastY = -1, captionsUntil = 0, depthShown = -1, yv = scrollY;
 
   function frame(now) {
     if (document.body.classList.contains('basic')) { seq.suspend(); return; }
@@ -915,7 +961,10 @@ function initIntro() {
     const dt = Math.min((now - last) / 1000, 0.1);
     last = now;
 
-    const y = scrollY;
+    // 터치 스크롤은 손가락을 그대로 따라가서 화면이 휙휙 바뀐다 → 화면은 스크롤을 조금 늦게, 부드럽게 따라감 (PC 휠의 관성과 같은 느낌)
+    const yr = scrollY;
+    if (touch) { yv += (yr - yv) * (1 - Math.exp(-dt * 7)); if (Math.abs(yr - yv) < 0.5) yv = yr; } else yv = yr;
+    const y = yv;
     const cam = camAt(y);
     const b = clamp01((y - L.fadeStart) / Math.max(1, L.fadeEnd - L.fadeStart));
     const r = clamp01((y - L.revA) / Math.max(1, L.revB - L.revA));

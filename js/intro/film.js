@@ -1,7 +1,7 @@
-import { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion } from '../util.js?v=mxu70r4i';
-import { inertiaTick, smoothTo } from '../inertia.js?v=mxu70r4i';
-import { loadSequence, frameAt, depthAt, F } from './sequence.js?v=mxu70r4i';
-import { createRenderer } from './renderer.js?v=mxu70r4i';
+import { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion } from '../util.js?v=mxu77tgh';
+import { inertiaTick, smoothTo } from '../inertia.js?v=mxu77tgh';
+import { loadSequence, frameAt, depthAt, F } from './sequence.js?v=mxu77tgh';
+import { createRenderer } from './renderer.js?v=mxu77tgh';
 
 const HOLD = 0.15;
 const REST = [0, 0.45, 0.45, 0.6];   // 장면마다 글이 다 나온 자리 (장면 안에서 0~1). 휴대폰은 여기서 멈춤

@@ -1,4 +1,4 @@
-import { clamp, reduceMotion } from './util.js?v=mxu70r4i';
+import { clamp, reduceMotion } from './util.js?v=mxu77tgh';
 
 export const GLIDE = 1200;
 const FOLLOW = 8.5;

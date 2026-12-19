@@ -1160,10 +1160,10 @@ mods["js/mobile-intro.js"]=(()=>{
 const { clamp, reduceMotion }=mods["js/util.js"];
 const { marks, virtual }=mods["js/intro/film.js"];
 
-const FPS = 28;        // 재생 속도 (1초에 넘기는 프레임 수). 줄이면 전체가 더 천천히
-const READ = 2.7;      // 글 한 장면이 다 보이는 시간(초). 이 동안은 영상이 느려짐 (멈추지는 않음)
-const BLOOM = 1.5;     // 마지막에 빛이 번지는 시간(초)
-const RAMP = 0.9;      // 출발할 때 속도가 붙는 시간(초)
+const FPS = 32;        // 재생 속도 (1초에 넘기는 프레임 수). 줄이면 전체가 더 천천히
+const READ = 2.3;      // 글 한 장면이 다 보이는 시간(초). 이 동안은 영상이 느려짐 (멈추지는 않음)
+const BLOOM = 1.3;     // 마지막에 빛이 번지는 시간(초)
+const RAMP = 0.7;      // 출발할 때 속도가 붙는 시간(초)
 const MAX_PX = 800;    // 가상 스크롤의 최고 속도(px/초). 글이 너무 빨리 지나가지 않게
 const BLEND = 240;     // 느린 구간과 보통 구간이 섞이는 길이(px). 속도가 갑자기 바뀌지 않게
 const STEP = 6;        // 시간표를 만드는 간격(px)

@@ -470,7 +470,8 @@ function loadSequence() {
     지금은 스크롤 위치보다 앞쪽 프레임의 압축본을 미리 받아 둔다 (닿았을 때는 풀기만 하면 됨).
     오프닝을 벗어나면(홈으로 건너뜀 · 페이지 열림) 멈춘다 → 안 본 영상은 내려받지 않아 데이터를 아낀다.
   */
-  const PRE = location.protocol === 'file:' ? 0 : isMobile ? 3 : 4;   // 동시에 미리 받는 개수
+  // 동시에 미리 받는 개수. 파일 하나에 0.2초쯤 걸리는데 대부분 기다리는 시간이라, 여러 개를 같이 받을수록 빨리 끝난다 (4개일 때 초당 20장 → 10개일 때 초당 약 50장)
+  const PRE = location.protocol === 'file:' ? 0 : isMobile ? 6 : 10;
   let preOn = true;
   function nextToFetch() {
     const need = (key) => !sources.has(key) && !fetching.has(key) && !failed.has(key);

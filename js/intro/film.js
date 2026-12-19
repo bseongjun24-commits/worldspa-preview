@@ -1,12 +1,14 @@
-import { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion } from '../util.js';
-import { inertiaTick, smoothTo, glideNow, paceMs } from '../inertia.js';
-import { loadSequence, frameAt, depthAt, F } from './sequence.js';
-import { createRenderer } from './renderer.js';
+import { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion } from '../util.js?v=mxu0yvoa';
+import { inertiaTick, smoothTo } from '../inertia.js?v=mxu0yvoa';
+import { loadSequence, frameAt, depthAt, F } from './sequence.js?v=mxu0yvoa';
+import { createRenderer } from './renderer.js?v=mxu0yvoa';
 
 const HOLD = 0.15;
-const touch = matchMedia('(pointer: coarse)').matches;   // 손가락으로 스크롤하는 기기
+const REST = [0, 0.45, 0.45, 0.6];   // 장면마다 글이 다 나온 자리 (장면 안에서 0~1). 휴대폰은 여기서 멈춤
 
-export const marks = { deep: 0, hub: 0 };
+export const marks = { deep: 0, hub: 0, fade: 0, stops: [], frameOf: () => 1 };
+// 휴대폰은 오프닝 동안 스크롤하지 않는다. 대신 이 값(가상의 스크롤 위치)을 js/mobile-intro.js 가 움직인다.
+export const virtual = { on: false, y: 0 };
 
 export function initIntro() {
   const seq = loadSequence();
@@ -52,8 +54,14 @@ export function initIntro() {
     L.pinH = todayPin.offsetHeight;
     marks.deep = L.fadeStart - vh * 0.1;
     marks.hub = L.pinTop + L.pinH - vh;
+    marks.fade = L.fadeEnd;
+    marks.stops = blocks.map((k, i) => Math.round(k.top + (k.h - vh) * (REST[i] ?? 0.45)));
     lastY = -1;
   }
+
+  // 스크롤 위치 → 영상 프레임. 600m 바닥에 닿은 뒤에도, 빛이 번지는 동안 바닥의 빛 쪽으로 조금 더 다가감
+  const frameOf = (y) => frameAt(camAt(y)) + (F.end - F.floor) * smooth(y, L.fadeStart - innerHeight * 0.1, L.fadeEnd);
+  marks.frameOf = frameOf;
 
   function camAt(y) {
     const s = L.stops;
@@ -130,24 +138,21 @@ export function initIntro() {
     el.classList.toggle(name, on);
   }
 
-  let last = performance.now(), lastY = -1, captionsUntil = 0, depthShown = -1, yv = scrollY;
+  let last = performance.now(), lastY = -1, captionsUntil = 0, depthShown = -1;
 
   function frame(now) {
-    if (document.body.classList.contains('basic')) { seq.suspend(); return; }
+    // 간편 화면이거나 휴대폰에서 오프닝이 끝났으면(m-done) 더 그리지 않음
+    if (document.body.classList.contains('basic') || document.body.classList.contains('m-done')) { seq.suspend(); return; }
     requestAnimationFrame(frame);
     inertiaTick(now);
     const dt = Math.min((now - last) / 1000, 0.1);
     last = now;
 
-    // 터치 스크롤은 손가락을 그대로 따라가서 화면이 휙휙 바뀐다 → 화면은 스크롤을 조금 늦게, 부드럽게 따라감 (PC 휠의 관성과 같은 느낌)
-    const yr = scrollY;
-    if (touch) { yv += (yr - yv) * (1 - Math.exp(-dt * 7)); if (Math.abs(yr - yv) < 0.5) yv = yr; } else yv = yr;
-    const y = yv;
+    const y = virtual.on ? virtual.y : scrollY;
     const cam = camAt(y);
     const b = clamp01((y - L.fadeStart) / Math.max(1, L.fadeEnd - L.fadeStart));
     const r = clamp01((y - L.revA) / Math.max(1, L.revB - L.revA));
-    // 600m 바닥에 닿은 뒤에도, 빛이 번지는 동안 바닥의 빛 쪽으로 조금 더 다가감
-    const f = frameAt(cam) + (F.end - F.floor) * smooth(y, L.fadeStart - innerHeight * 0.1, L.fadeEnd);
+    const f = frameOf(y);
     const shade = smooth(f, 32, 112) * (1 - 0.25 * smooth(f, 154, F.shaftTop));
     renderer.shade(shade);
 
@@ -182,8 +187,8 @@ export function initIntro() {
 
   hint.addEventListener('click', () => {
     const next = blocks.find((k) => k.top > scrollY + 10);
-    const to = next ? next.top + (next.h - innerHeight) * 0.45 : sheet.offsetTop + 1;
-    if (touch) glideNow(to, paceMs(Math.abs(to - scrollY)), 'soft'); else smoothTo(to);   // 휴대폰은 천천히 흘러가게
+    if (virtual.on) return;   // 휴대폰은 js/mobile-intro.js 가 넘김
+    smoothTo(next ? next.top + (next.h - innerHeight) * 0.45 : sheet.offsetTop + 1);
   });
 
   if (!location.hash) { history.scrollRestoration = 'manual'; scrollTo(0, 0); }

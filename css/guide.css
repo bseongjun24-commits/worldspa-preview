@@ -631,5 +631,27 @@ body .pg.t-fitness .fit-strip { gap: 14px; }
   body .pg.t-fitness .pg-hero .pg-hero-img, .st-fitness .st-bg > img { border-radius: 26px; }
 }
 
-/* 터치 스크롤(휴대폰): 한 번 넘기면 다음 장면까지 천천히 흘러감 → js/touch-steps.js
-   (브라우저의 scroll-snap 은 너무 빨리 넘어가서 쓰지 않음) */
+/* ================= 휴대폰 전용 (js/mobile-intro.js) =================
+   m-intro: 오프닝 재생 중. 화면을 고정하고 스크롤을 막음. 넘길 때마다 영상이 다음 장면까지 재생됨
+   m-done : 오프닝 끝. 오프닝을 치우고 "오늘의 월드스파"부터 보통 스크롤 */
+html:has(body.m-intro:not(.pg-open)) { overflow: hidden; overscroll-behavior: none; }
+.m-intro .film .sticky { position: fixed; inset: 0; height: auto; }   /* 스크롤하지 않으니 글을 화면에 고정 */
+.m-intro.m-cue .scroll-hint.is-off { opacity: 1; pointer-events: auto; }   /* 장면마다 넘기라는 안내 */
+.m-intro:not(.m-cue) .scroll-hint { opacity: 0; pointer-events: none; }
+.swipe-up { display: block; width: 14px; height: 14px; margin: 0 auto 2px; border-left: 2px solid #fff; border-top: 2px solid #fff; transform: rotate(45deg); animation: swipeUp 1.6s ease-in-out infinite; }
+@keyframes swipeUp { 0%, 100% { translate: 0 5px; opacity: .45; } 50% { translate: 0 -4px; opacity: 1; } }
+.m-intro .sh-text { margin-top: 6px; padding-left: 0; font-size: 12.5px; letter-spacing: .08em; }
+
+.m-done #stage, .m-done .vignette, .m-done #spring, .m-done #depth, .m-done #scrollHint, .m-done .opening { display: none; }
+.m-done .sheet { margin-top: 0; }
+.m-done .today-pin { height: auto; --aq: 1; }
+.m-done .today { position: relative; height: auto; min-height: 100svh; }
+.m-done .today .rv, .m-done .today .today-logo, .m-done .today .kicker, .m-done #todayTitle, .m-done #todaySub { opacity: 1; transform: none; filter: none; }
+/* 오프닝의 빛에서 이어져 내용이 차례로 떠오름 */
+.m-enter .today .today-head, .m-enter .today .info-cards, .m-enter .today .today-more { animation: mIn 1s var(--ease) both; }
+.m-enter .today .info-cards { animation-delay: .18s; }
+.m-enter .today .today-more { animation-delay: .34s; }
+@keyframes mIn { from { opacity: 0; transform: translateY(20px); } }
+@media (prefers-reduced-motion: reduce) {
+  .swipe-up, .m-enter .today .today-head, .m-enter .today .info-cards, .m-enter .today .today-more { animation: none; }
+}

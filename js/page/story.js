@@ -1,6 +1,6 @@
-import { clamp, reduceMotion } from '../util.js';
-import { glideTo, GLIDE } from '../inertia.js';
-import { marks } from '../intro/film.js';
+import { clamp, reduceMotion } from '../util.js?v=mxu0yvoa';
+import { glideTo, GLIDE } from '../inertia.js?v=mxu0yvoa';
+import { marks } from '../intro/film.js?v=mxu0yvoa';
 
 const HOLD = 0.08;
 const STEP = 2000;
@@ -17,7 +17,8 @@ export function initStory() {
   const dark = panels.map((p) => !p.classList.contains('st-light'));
   // 스크롤할 때마다 다시 찾지 않게 장마다 한 번만 찾아 둠
   const parts = panels.map((p) => ({ txt: p.querySelector('.st-text'), bg: p.querySelector('.st-bg'), foot: [...p.querySelectorAll('.st-num, .st-facts')] }));
-  if (reduceMotion) { story.classList.add('st-static'); panels.forEach((p) => p.classList.add('is-on')); return; }
+  // 동작 줄이기, 또는 휴대폰(터치): 스크롤에 맞춰 덮이는 효과 없이 한 장씩 차례로 놓음 (보통 스크롤이 가장 부드러움)
+  if (reduceMotion || matchMedia('(pointer: coarse)').matches) { story.classList.add('st-static'); panels.forEach((p) => p.classList.add('is-on')); return; }
 
   const ease = (x) => x * x * (3 - 2 * x);
   let ticking = false;

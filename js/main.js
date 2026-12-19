@@ -1,10 +1,10 @@
-import { initInertia } from './inertia.js';
-import { initStatus } from './page/status.js';
-import { initPage } from './page/page.js';
-import { initPages } from './page/pages.js';
-import { initStory } from './page/story.js';
-import { initIntro } from './intro/film.js';
-import { initTouchSteps } from './touch-steps.js';
+import { initInertia } from './inertia.js?v=mxu0yvoa';
+import { initStatus } from './page/status.js?v=mxu0yvoa';
+import { initPage } from './page/page.js?v=mxu0yvoa';
+import { initPages } from './page/pages.js?v=mxu0yvoa';
+import { initStory } from './page/story.js?v=mxu0yvoa';
+import { initIntro } from './intro/film.js?v=mxu0yvoa';
+import { initMobileIntro } from './mobile-intro.js?v=mxu0yvoa';
 
 const body=document.body;
 // 연결 상태나 모션 설정에 따라 오프닝 없이 이용 안내부터 표시.
@@ -16,5 +16,5 @@ try{
  initPages();
  body.classList.add('active-site');
  if(body.classList.contains('basic')) simpleView();
- else {initIntro();initStory();initInertia();initTouchSteps();}
+ else {initIntro();initStory();initInertia();initMobileIntro();}
 }catch(e){simpleView();console.warn('간편 화면으로 전환',e.message)}

@@ -1,4 +1,4 @@
-import { clamp, reduceMotion } from './util.js';
+import { clamp, reduceMotion } from './util.js?v=mxu0yvoa';
 
 export const GLIDE = 1200;
 const FOLLOW = 8.5;
@@ -56,15 +56,6 @@ export function glideTo(y, ms = 1200, curve = 'expo') {
   running = false;
   glide = { from: getY(), to: clamp(y, 0, maxY()), t0: performance.now(), ms, fn: curve === 'soft' ? inOutSine : curve === 'out' ? outQuart : inOutExpo };
 }
-
-// 터치 기기용 (js/touch-steps.js): 관성 스크롤이 꺼져 있어도 정해진 시간 동안 흘러가게 함
-export function glideNow(y, ms, curve) {
-  running = false;
-  glide = { from: getY(), to: clamp(y, 0, maxY()), t0: performance.now(), ms, fn: curve === 'soft' ? inOutSine : curve === 'out' ? outQuart : inOutExpo };
-}
-export function isGliding() { return !!glide; }
-// 흘러가는 시간(ms): 한 화면 거리 1.9초, 멀수록 길게, 최대 4.6초. 숫자를 키우면 더 천천히 넘어감
-export function paceMs(dist) { return clamp(1100 + 800 * dist / innerHeight, 1500, 4600); }
 
 export function smoothTo(y) {
   if (!enabled || document.body.classList.contains('basic')) {

@@ -1,4 +1,4 @@
-import { clamp, isMobile, reduceMotion } from '../util.js';
+import { clamp, isMobile, reduceMotion } from '../util.js?v=mxu0yvoa';
 
 // f: 스크롤로 넘기는 본 영상 300장 (바다 → 잠수 → 수직갱을 따라 지하 600m), h: 첫 화면 반복용 96장. 모바일은 홀수 프레임만 로드.
 // 영상은 blender/intro.py 로 만듦 (WorldSpa_Preview_v1/blender)

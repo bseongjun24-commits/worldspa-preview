@@ -1,0 +1,104 @@
+/*
+  월드스파 — 기본 (색·글꼴·초기화·공용 부품)
+  색은 로고에서 가져옴: 파랑 #2d4a93, 노을 주황 #ec9855
+  포르마(FORMA) 협업 부분은 포르마의 초록·연꽃색
+
+  CSS 파일 순서
+    base.css      기본 (이 파일)
+    intro.css     로딩 · 스크롤 오프닝 · 바닥의 빛
+    sections.css  허브(오늘의 월드스파)와 각 분야 섹션 내용
+    pages.css     분야별 페이지 틀 (위쪽 막대 · 첫 화면 · 다음 페이지)
+    ui.css        떠 있는 것들 (바로가기 막대 · 물방울 커서)
+*/
+
+/* ================= 색과 값 ================= */
+:root {
+  /* 월드스파 */
+  --blue: #2d4a93;
+  --blue-deep: #1c2f63;
+  --blue-soft: #e8eefb;
+  --orange: #ec9855;
+  --orange-deep: #d97a35;
+  --orange-soft: #fde9d8;
+  --cream: #fbf7f0;
+  --sand: #f4ecdf;
+  --ink: #1b2440;
+  --muted: #5e6680;
+  --line: #e7dfd1;
+  --night: #0b1424;
+
+  /* 포르마 (에스테틱 협업) */
+  --forma: #2f6b4f;
+  --forma-deep: #1f4d3a;
+  --forma-soft: #edf2e9;
+  --lotus: #c98b8f;
+
+  /* 지하 600m의 빛이 바뀐 맑은 물빛 (빛 번짐 끝 + 첫 화면 바탕) */
+  --aqua-bg: radial-gradient(120% 95% at 50% 105%, #bfe0ec 0%, #d9eef4 38%, #eef7f7 72%, #f8f8f2 100%);
+
+  --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --r: 6px; /* 모서리는 작게: 둥근 카드가 많으면 템플릿처럼 보임 */
+}
+
+/* ================= 초기화 ================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); }
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: var(--sans);
+  background: var(--night);
+  line-height: 1.7;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
+}
+body.is-loading { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2, h3, ul, ol, dl, dd, figure { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+
+/* ================= 공용 부품 ================= */
+.wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+/* 화면에는 안 보이고 화면 읽기 프로그램만 읽음 */
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 300; background: #fff; color: var(--ink); padding: 8px 14px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 아직 정해지지 않은 정보 (받으면 바꿀 곳) */
+.muted { color: var(--muted); font-size: .92em; }
+
+/* 제목 묶음 */
+.kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--orange-deep); }
+.h-xl { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -.03em; line-height: 1.25; margin-top: 8px; }
+.h-lg { font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.3; margin-top: 10px; }
+.hl { color: var(--blue); }
+.lead { font-size: 17px; color: var(--muted); margin-top: 22px; line-height: 1.85; }
+.sec-head { text-align: center; margin-bottom: 48px; }
+.sec-head .kicker { justify-content: center; }
+
+/* 사진: 칸 비율에 맞춰 꽉 채움 */
+.pg-hero-img, .about-img, .fac-img, .fit-main, .fit-strip li { position: relative; overflow: hidden; }
+.pg-hero-img > img, .about-img > img, .fac-img > img, .fit-main > img, .fit-strip li > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 스크롤하면 부드럽게 떠오름 (js/page/page.js가 .is-in을 붙임)
+   흐림(blur)은 그래픽 부담이 커서 스크롤이 버벅임 → 투명도 + 살짝 떠오르기만 */
+.rv { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
+.rv.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+}
+
+/* 오른쪽 스크롤바 숨김 (스크롤은 그대로 됨) */
+html, body { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }

@@ -1,0 +1,120 @@
+.notice[hidden], #noticeDialog [hidden], body.pg-open .notice, body.is-loading .notice { display: none; }
+.notice {
+  position: absolute;
+  z-index: 24;
+  top: calc(14px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: min(640px, calc(100% - 24px));
+  border-radius: 19px;
+  padding: 4px;
+  color: white;
+  background: #122c59;
+  box-shadow: 0 5px 20px #0b284327;
+  line-height: 1.45;
+}
+body.basic:has(.notice:not([hidden])) .today { padding-top: calc(84px + env(safe-area-inset-top)) !important; }
+.notice button, #noticeDialog button { background: transparent; border: 0; color: inherit; padding: 0; }
+.notice .notice-open {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  min-height: 44px;
+  padding: 4px 10px 4px 12px;
+  font-weight: 650;
+  font-size: 16px;
+  letter-spacing: -.02em;
+}
+.notice-tag { flex: none; background: #ffca91; color: #102c53; padding: 4px 10px; border-radius: 20px; font-weight: 800; font-size: 13px; }
+#noticeTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notice-open svg { flex: none; color: #ffca91; }
+.notice-open:hover #noticeTitle { text-decoration: underline; text-underline-offset: 4px; }
+.notice button.notice-x, #noticeDialog button.notice-x {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  font: 24px/1 Arial,sans-serif;
+  border-radius: 15px;
+}
+.notice button.notice-x:hover { background: #ffffff1a; }
+body:has(#noticeDialog[open]) { overflow: hidden; }
+#noticeDialog {
+  margin: auto;
+  width: min(440px,calc(100% - 32px));
+  max-height: 85vh;
+  max-height: 85dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  color: #162c4e;
+  background: #fff;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 64px #142b5130;
+}
+#noticeDialog::backdrop { background: rgba(7,22,46,.54); backdrop-filter: blur(5px); }
+#noticeDialog header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 24px;
+  border-bottom: 1px solid #e1e7ee;
+  background: white;
+  color: #274786;
+  font-size: 14px;
+}
+#noticeDialog header strong::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #f49e4f;
+  vertical-align: 2px;
+}
+#noticeDialog .notice-content { padding: 24px; overflow-wrap: anywhere; }
+#noticeHeading { font-size: clamp(21px,5vw,25px); text-wrap: balance; line-height: 1.4; letter-spacing: -.04em; }
+#noticeImage { width: 100%; border-radius: 12px; margin-top: 16px; }
+#noticeMessage:not(:empty) { margin-top: 14px; color: #3f526e; font-size: 16px; line-height: 1.75; white-space: pre-line; }
+#noticeLink {
+  display: block;
+  text-align: center;
+  margin-top: 24px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #244684;
+  color: white;
+  font-weight: 700;
+}
+#noticeDialog #noticeToday { display: block; width: 100%; min-height: 50px; background: #f1f5fa; color: #475b78; font-size: 14px; font-weight: 600; }
+#noticeDialog button.notice-x:hover, #noticeDialog #noticeToday:hover { background: #e5edf7; }
+#noticeDialog :focus-visible { outline-offset: -3px; }
+@media (max-width: 520px) {
+  .notice { width: calc(100% - 24px); top: calc(10px + env(safe-area-inset-top)); border-radius: 16px; }
+  .notice .notice-open { flex: 1; font-size: 14px; gap: 7px; padding-inline: 8px 0; }
+  .notice-tag { font-size: 12px; padding: 3px 8px; }
+  .notice-open svg { margin-left: auto; }
+  #noticeDialog .notice-content { padding: 20px; }
+}
+@media (max-width: 370px) {
+  .notice .notice-open { font-size: 13px; }
+  .notice-open svg { display: none; }
+}
+@media (max-height: 480px) {
+  #noticeDialog { max-height: calc(100dvh - 24px); width: min(520px,calc(100% - 28px)); }
+  #noticeDialog header { padding-block: 2px; }
+  #noticeDialog .notice-content { padding: 12px 20px; }
+  #noticeHeading { font-size: 20px; }
+  #noticeMessage:not(:empty) { margin-top: 8px; font-size: 15px; line-height: 1.5; }
+  #noticeLink { margin-top: 12px; padding-block: 9px; }
+  #noticeDialog #noticeToday { min-height: 44px; }
+}

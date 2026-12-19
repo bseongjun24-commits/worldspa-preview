@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 96" width="340" height="96" role="img" aria-label="FORMA Wellness Club">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9A3A9"/>
+      <stop offset="1" stop-color="#A7646C"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 10) scale(1.2)" fill="url(#g)" stroke="url(#g)" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M32 48C22 48 12 42 8 34c8 2 18 6 24 14z" fill-opacity=".18"/>
+    <path d="M32 48c10 0 20-6 24-14-8 2-18 6-24 14z" fill-opacity=".18"/>
+    <path d="M32 48c-8-4-15-12-16-22 8 4 14 12 16 22z" fill-opacity=".32"/>
+    <path d="M32 48c8-4 15-12 16-22-8 4-14 12-16 22z" fill-opacity=".32"/>
+    <path d="M32 14c-7 10-7 24 0 34 7-10 7-24 0-34z" fill-opacity=".55"/>
+    <path d="M17 54q15 6 30 0" fill="none" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <text x="100" y="56" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="40" font-weight="500" letter-spacing="6" fill="#1E2A24">FORMA</text>
+  <text x="102" y="76" font-family="'Pretendard', 'Noto Sans KR', sans-serif" font-size="10" letter-spacing="4" fill="#2F6B4F">WELLNESS CLUB</text>
+</svg>

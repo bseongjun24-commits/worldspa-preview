@@ -1,0 +1,63 @@
+/* 화면 하단 바로가기 */
+.quick {
+  position: fixed; z-index: 40; right: 24px; bottom: 24px; isolation: isolate;
+  display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px;
+  color: var(--ink); background: rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(5px) saturate(1.8) brightness(1.05);
+  backdrop-filter: blur(5px) saturate(1.8) brightness(1.05);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .85),      /* 위 모서리 빛 */
+    inset 0 -1px 1px rgba(255, 255, 255, .3),      /* 아래 모서리 */
+    inset 0 -14px 24px -18px rgba(255, 255, 255, .9), /* 바닥 쪽 빛 고임 */
+    0 12px 32px -14px rgba(16, 32, 70, .38),       /* 그림자 */
+    0 2px 6px -3px rgba(16, 32, 70, .2);
+  transition: opacity .6s var(--ease), transform .6s var(--ease), color .4s;
+}
+
+
+/* 오프닝 끝나고 본문 나온 뒤에 등장 */
+body:not(.revealed):not(.pg-open) .quick, body.is-loading .quick {
+  opacity: 0; transform: translateY(14px) scale(.96); pointer-events: none; visibility: hidden;
+  transition: opacity .4s var(--ease), transform .4s var(--ease), visibility 0s .4s;
+}
+body.revealed .quick, body.pg-open:not(.is-loading) .quick { visibility: visible; transition: opacity .7s var(--ease) .15s, transform .8s cubic-bezier(.3, 1.4, .5, 1) .15s, visibility 0s, color .4s; }
+
+/* 영업 상태 (status.js 가 data-state 바꿈) */
+.q-status { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; font-size: 13px; font-weight: 600; white-space: nowrap; opacity: .8; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #2fbf7a; box-shadow: 0 0 8px rgba(47, 191, 122, .7); animation: pulse 3s ease-in-out infinite; }
+.q-status[data-state="soon"] .status-dot { background: #e5a320; box-shadow: 0 0 8px rgba(229, 163, 32, .7); }
+.q-status[data-state="closed"] .status-dot, .q-status[data-state="off"] .status-dot { background: #d2553c; box-shadow: none; animation: none; }
+@keyframes pulse { 50% { opacity: .4; } }
+
+.q-btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  transition: background .3s, color .3s, transform .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.q-btn:hover { background: rgba(255, 255, 255, .38); }
+.q-btn:active { transform: scale(.94); }
+.q-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+/* 전화: 안쪽에 색 있는 유리 한 알 */
+.q-call {
+  color: #fff; background: rgba(36, 62, 130, .82);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .45), inset 0 -6px 12px -8px rgba(255, 255, 255, .35), 0 4px 12px -6px rgba(28, 47, 99, .6);
+}
+.q-call:hover { background: rgba(45, 74, 147, .92); }
+
+/* 어두운 화면(피트니스 페이지, 큰 사진 구간) 위: 흰 글씨 */
+body[data-pg="fitness"] .quick, body.on-dark:not(.pg-open) .quick { color: #fff; background: rgba(255, 255, 255, .04); }
+body[data-pg="fitness"] .q-btn:hover, body.on-dark:not(.pg-open) .q-btn:hover { background: rgba(255, 255, 255, .14); }
+body[data-pg="fitness"] .q-call, body.on-dark:not(.pg-open) .q-call { color: var(--ink); background: rgba(255, 255, 255, .88); }
+
+@media (max-width: 860px) {
+  .quick { left: 12px; right: 12px; bottom: 12px; }
+  .q-status { flex: 1; padding: 0 8px 0 12px; }
+  .q-btn { padding: 10px 13px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .quick { background: rgba(251, 250, 246, .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot { animation: none; }
+}

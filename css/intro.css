@@ -1,0 +1,120 @@
+/*
+  로딩 · 스크롤 오프닝 · 대욕장 전환
+  움직임 값은 js/intro/film.js가 스크롤에 맞춰 넣음
+*/
+
+/* ================= 배경 영상 ================= */
+#stage { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; }
+.vignette {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 120% 100% at 50% 45%, transparent 50%, rgba(6, 8, 22, .55) 100%);
+}
+
+/* ================= 로딩 (크림 바탕 + 로고가 그려짐) ================= */
+.loader {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cream);
+  transition: opacity 1s var(--ease), visibility 1s;
+}
+.loader.is-done { opacity: 0; visibility: hidden; }
+.ld-brand { display: flex; flex-direction: column; align-items: center; transition: transform 1.2s var(--ease), opacity 1s var(--ease); }
+.loader.is-done .ld-brand { transform: scale(1.06); opacity: 0; }
+.ld-stack { position: relative; width: 190px; aspect-ratio: 611 / 509; }
+.ld-stack img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 물결이 그려지고 → 해가 떠오른 뒤 → WORLD SPA 글자 */
+.ld-waves { clip-path: inset(0 100% 0 0); animation: wipe 1.2s var(--ease) .15s forwards; }
+.ld-sunwrap { position: absolute; inset: 0; clip-path: inset(0 0 61% 0); }
+.ld-sun { transform: translateY(34%); opacity: 0; animation: sunrise 1.5s var(--ease) .85s forwards; }
+.ld-word { opacity: 0; transform: translateY(8px); animation: fadeUp .9s var(--ease) 1.55s forwards; }
+.ld-sub {
+  margin-top: 20px; padding-left: .2em;
+  font-size: 14px; font-weight: 600; letter-spacing: .2em; color: var(--blue);
+  opacity: 0; animation: fadeUp .9s var(--ease) 1.95s forwards;
+}
+.ld-bar {
+  position: absolute; left: 50%; bottom: 56px; width: 120px; height: 2px; margin-left: -60px;
+  border-radius: 2px; background: rgba(45, 74, 147, .12); overflow: hidden;
+}
+.ld-bar span { display: block; width: 0; height: 100%; background: var(--orange); transition: width .5s var(--ease); }
+@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes sunrise { 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ================= 오프닝 자막 ================= */
+.opening { position: relative; z-index: 10; color: #fff; }
+.film { height: var(--h, 200vh); } /* 장면 길이 = 스크롤 거리 (index.html의 style="--h:…") */
+.film .sticky { position: sticky; top: 0; height: 100vh; height: 100svh; pointer-events: none; }
+.cap {
+  position: absolute; top: 50%; max-width: 560px; transform: translateY(-50%);
+  text-shadow: 0 1px 2px rgba(40, 22, 8, .35), 0 2px 24px rgba(40, 22, 8, .45);
+}
+.cap > * { opacity: 0; will-change: opacity, transform, filter; }
+.c-center { left: 50%; transform: translate(-50%, -50%); width: calc(100% - 48px); max-width: 920px; text-align: center; }
+.c-left { left: 10vw; }
+.c-right { right: 10vw; text-align: right; }
+#top .c-center { top: 38%; }
+
+.eyebrow { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .3em; color: #ffe3c8; }
+.c-center .eyebrow { justify-content: center; }
+.c-right .eyebrow { justify-content: flex-end; }
+.c-left .eyebrow::before, .c-right .eyebrow::after { content: ""; width: 36px; height: 2px; border-radius: 2px; background: var(--orange); }
+.c-dive .eyebrow { color: #00FFFF; letter-spacing: .5em; }
+.eyebrow-hot {color: #ff7a1a;}
+/* 자리는 그대로, 글줄만 가운데 정렬 (THE SURFACE, 600 M) */
+.film .cap.c-align { text-align: center; }
+.film .cap.c-align .eyebrow { justify-content: center; flex-direction: row; }
+.cap.c-align .eyebrow::before, .cap.c-align .eyebrow::after { content: ""; width: 36px; height: 2px; border-radius: 2px; background: var(--orange); }
+.mid { margin: 16px 0 18px; font-size: clamp(34px, 4.4vw, 60px); font-weight: 700; line-height: 1.28; letter-spacing: -.02em; }
+.mid em { font-style: normal; color: #ffc48e; }
+.ko { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.85; opacity: .92; }
+
+/* 첫 화면 로고: 물결 위에 떠 있는 듯 둥둥
+   (transform은 자막 효과가 쓰므로 translate/rotate 속성으로 따로) */
+.hero-logo {
+  width: clamp(170px, 20vw, 260px); height: auto; margin: 22px auto;
+}
+
+/* 깊이 표시 (수면 아래로 들어가면) */
+.depth {
+  position: fixed; z-index: 11; left: 40px; top: 50%; transform: translateY(-50%);
+  color: #fff; text-shadow: 0 1px 2px rgba(40, 22, 8, .35), 0 2px 20px rgba(40, 22, 8, .4);
+  opacity: 0; transition: opacity .9s var(--ease); pointer-events: none;
+}
+.depth.is-on { opacity: 1; }
+.depth-label { font-size: 12px; font-weight: 600; letter-spacing: .35em; color: #ffe3c8; }
+.depth-num { font-size: 60px; font-weight: 300; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.depth-num small { margin-left: 4px; font-size: 22px; color: #ffc48e; }
+
+/* 스크롤 안내 */
+.scroll-hint {
+  position: fixed; z-index: 11; left: 50%; bottom: 30px; transform: translateX(-50%);
+  padding: 8px 14px; border: 0; background: none; color: #fff; text-align: center;
+  cursor: pointer; transition: opacity .5s;
+}
+.scroll-hint.is-off { opacity: 0; pointer-events: none; }
+.sh-text { display: block; margin-top: 8px; padding-left: .4em; font-size: 11px; font-weight: 600; letter-spacing: .4em; opacity: .85; }
+.mouse { position: relative; display: block; width: 22px; height: 36px; margin: 0 auto; border: 1.5px solid rgba(255, 255, 255, .8); border-radius: 12px; }
+.mouse span {
+  position: absolute; left: 50%; top: 7px; width: 2px; height: 7px; margin-left: -1px;
+  border-radius: 2px; background: #fff; animation: cue 1.8s infinite;
+}
+@keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+body.revealed { background: var(--cream); }
+body.revealed #stage, body.revealed .vignette { visibility: hidden; }
+
+/* ================= 모바일 ================= */
+@media (max-width: 860px) {
+  .c-left, .c-right { left: 24px; right: 24px; top: auto; bottom: 20vh; transform: none; text-align: left; }
+  .c-right .eyebrow { justify-content: flex-start; flex-direction: row-reverse; }
+  #top .c-center { top: 36%; }
+  .depth { left: 24px; top: 28px; transform: none; }
+  .depth-num { font-size: 40px; }
+  .scroll-hint { bottom: 86px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo, .mouse span { animation: none; }
+  .ld-stack img, .ld-sub { animation-duration: .01s !important; animation-delay: 0s !important; }
+}

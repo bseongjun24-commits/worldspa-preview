@@ -1,6 +1,6 @@
-import { clamp, reduceMotion } from '../util.js?v=mxu5ybmv';
-import { glideTo, GLIDE } from '../inertia.js?v=mxu5ybmv';
-import { marks } from '../intro/film.js?v=mxu5ybmv';
+import { clamp, reduceMotion } from '../util.js?v=mxu70r4i';
+import { glideTo, GLIDE } from '../inertia.js?v=mxu70r4i';
+import { marks } from '../intro/film.js?v=mxu70r4i';
 
 const HOLD = 0.08;
 const STEP = 2000;

@@ -11,8 +11,8 @@
   body 클래스:  m-intro = 오프닝 재생 중,  m-cue = 넘기라는 안내 표시,  m-done = 오프닝 끝 (보통 스크롤)
   스타일은 css/guide.css "휴대폰 전용".
 */
-import { clamp, reduceMotion } from './util.js?v=mxu5ybmv';
-import { marks, virtual } from './intro/film.js?v=mxu5ybmv';
+import { clamp, reduceMotion } from './util.js?v=mxu70r4i';
+import { marks, virtual } from './intro/film.js?v=mxu70r4i';
 
 const FPS = 24;                    // 재생 속도 (1초에 넘기는 프레임 수). 줄이면 더 천천히
 const MIN_MS = 2600, MAX_MS = 5200; // 한 번 넘길 때 걸리는 시간의 범위
@@ -76,7 +76,7 @@ export function initMobileIntro() {
     play(s[n]);
   }
 
-  const active = () => virtual.on && !body.classList.contains('pg-open') && !document.querySelector('dialog[open]');
+  const active = () => virtual.on && !body.classList.contains('pg-open') && !body.classList.contains('menu-open') && !document.querySelector('dialog[open]');
 
   let t = null;
   addEventListener('touchstart', (e) => {
@@ -105,6 +105,12 @@ export function initMobileIntro() {
     e.preventDefault();
     done(true);
   });
+
+  // 오프닝 도중에 메뉴에서 상세 페이지를 고르면: 오프닝을 끝내고 연다 (닫았을 때 오늘의 월드스파가 보이게)
+  addEventListener('click', (e) => {
+    const a = virtual.on && e.target.closest?.('a[href^="#"]');
+    if (a && !['#top', '#content'].includes(a.getAttribute('href'))) done(false);
+  }, true);
 
   // 화면 크기가 바뀌면(가로/세로 전환) 멈추는 자리도 바뀜
   addEventListener('resize', () => { if (virtual.on && !playing && marks.stops[idx] !== undefined) virtual.y = marks.stops[idx]; });

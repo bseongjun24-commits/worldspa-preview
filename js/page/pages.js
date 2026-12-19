@@ -1,5 +1,5 @@
-import { $, reduceMotion } from '../util.js?v=mxu5ybmv';
-import { smoothTo, setScroller } from '../inertia.js?v=mxu5ybmv';
+import { $, reduceMotion } from '../util.js?v=mxu70r4i';
+import { smoothTo, setScroller } from '../inertia.js?v=mxu70r4i';
 
 const WIPE = 'cubic-bezier(.7, 0, .2, 1)';
 
@@ -9,7 +9,7 @@ export function initPages() {
   const pages = [...layer.querySelectorAll('.pg')];
   const hub = document.querySelector('.today');
   let current = null, previousFocus = null;
-  const behind = [...document.querySelectorAll(".skip,.sheet,.opening,#scrollHint")];
+  const behind = [...document.querySelectorAll(".skip,.site-head,.sheet,.opening,#scrollHint")];
 
   pages.forEach(decorate);
 

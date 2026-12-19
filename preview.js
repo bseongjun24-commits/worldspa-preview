@@ -224,7 +224,7 @@ function initPages() {
   const pages = [...layer.querySelectorAll('.pg')];
   const hub = document.querySelector('.today');
   let current = null, previousFocus = null;
-  const behind = [...document.querySelectorAll(".skip,.sheet,.opening,#scrollHint")];
+  const behind = [...document.querySelectorAll(".skip,.site-head,.sheet,.opening,#scrollHint")];
 
   pages.forEach(decorate);
 
@@ -986,6 +986,7 @@ function initIntro() {
       flag(document.body, 'revealed', r >= 1);
       flag(document.body, 'in-content', b > 0.6);
       flag(hint, 'is-off', y > 30); hint.tabIndex=y>30?-1:0;
+      flag(document.body, 'scrolled', y > 30);   // 첫 화면을 벗어남 → 위쪽 메뉴에 로고 표시
       const depthOn = cam > 0.25 && b < 0.4;
       flag(depthEl, 'is-on', depthOn);
       const depth = b > 0.01 ? 600 : depthOn ? Math.round(depthAt(f)) : depthShown;
@@ -1035,7 +1036,7 @@ function startLoader(seq, onDone) {
   seq.firstReady.then(() => {
     if (!seq.imgs.some(Boolean) && document.body.classList.contains('is-loading') && !document.body.classList.contains('pg-open')) {
       document.body.classList.add('basic');
-      document.querySelectorAll(".footer-links a[href='#top']").forEach(a => a.textContent = '첫 화면으로 ↑');
+      document.querySelectorAll(".footer a[href='#top']").forEach(a => a.textContent = '첫 화면으로 ↑');
     }
     clearInterval(prog);
     const wait = Math.max(0, MIN_SHOW - (performance.now() - t0));
@@ -1221,7 +1222,7 @@ function initMobileIntro() {
     play(s[n]);
   }
 
-  const active = () => virtual.on && !body.classList.contains('pg-open') && !document.querySelector('dialog[open]');
+  const active = () => virtual.on && !body.classList.contains('pg-open') && !body.classList.contains('menu-open') && !document.querySelector('dialog[open]');
 
   let t = null;
   addEventListener('touchstart', (e) => {
@@ -1251,6 +1252,12 @@ function initMobileIntro() {
     done(true);
   });
 
+  // 오프닝 도중에 메뉴에서 상세 페이지를 고르면: 오프닝을 끝내고 연다 (닫았을 때 오늘의 월드스파가 보이게)
+  addEventListener('click', (e) => {
+    const a = virtual.on && e.target.closest?.('a[href^="#"]');
+    if (a && !['#top', '#content'].includes(a.getAttribute('href'))) done(false);
+  }, true);
+
   // 화면 크기가 바뀌면(가로/세로 전환) 멈추는 자리도 바뀜
   addEventListener('resize', () => { if (virtual.on && !playing && marks.stops[idx] !== undefined) virtual.y = marks.stops[idx]; });
 
@@ -1271,6 +1278,25 @@ function initMobileIntro() {
 }
 
 return {initMobileIntro};})();
+mods["js/page/header.js"]=(()=>{
+// 위쪽 메뉴 막대: 휴대폰 메뉴 열고 닫기 (막대의 색·숨김은 css/guide.css 가 body 클래스를 보고 정함)
+function initHeader() {
+  const body = document.body, btn = document.querySelector('.sh-menu'), menu = document.getElementById('siteMenu');
+  if (!btn || !menu) return;
+  const set = (open) => {
+    body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    menu.inert = !open;   // 닫혀 있을 땐 키보드로도 들어가지 않게
+  };
+  set(false);
+  btn.addEventListener('click', () => set(!body.classList.contains('menu-open')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });   // 메뉴를 고르면 닫힘
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+}
+
+return {initHeader};})();
 mods["js/main.js"]=(()=>{
 const { initInertia }=mods["js/inertia.js"];
 const { initStatus }=mods["js/page/status.js"];
@@ -1279,12 +1305,14 @@ const { initPages }=mods["js/page/pages.js"];
 const { initStory }=mods["js/page/story.js"];
 const { initIntro }=mods["js/intro/film.js"];
 const { initMobileIntro }=mods["js/mobile-intro.js"];
+const { initHeader }=mods["js/page/header.js"];
 
 const body=document.body;
 // 연결 상태나 모션 설정에 따라 오프닝 없이 이용 안내부터 표시.
-function simpleView(){body.classList.remove('is-loading');body.classList.add('basic');document.querySelectorAll('.footer-links a[href="#top"]').forEach(a=>a.textContent='첫 화면으로 ↑');}
+function simpleView(){body.classList.remove('is-loading');body.classList.add('basic');document.querySelectorAll('.footer a[href="#top"]').forEach(a=>a.textContent='첫 화면으로 ↑');}
 try{
  if (innerHeight < 540 || (navigator.connection && navigator.connection.saveData)) simpleView();
+ initHeader();
  initStatus();
  initPage();
  initPages();

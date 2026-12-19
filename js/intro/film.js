@@ -1,7 +1,7 @@
-import { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion } from '../util.js?v=mxu5ybmv';
-import { inertiaTick, smoothTo } from '../inertia.js?v=mxu5ybmv';
-import { loadSequence, frameAt, depthAt, F } from './sequence.js?v=mxu5ybmv';
-import { createRenderer } from './renderer.js?v=mxu5ybmv';
+import { $, clamp, clamp01, smooth, ease, isMobile, reduceMotion } from '../util.js?v=mxu70r4i';
+import { inertiaTick, smoothTo } from '../inertia.js?v=mxu70r4i';
+import { loadSequence, frameAt, depthAt, F } from './sequence.js?v=mxu70r4i';
+import { createRenderer } from './renderer.js?v=mxu70r4i';
 
 const HOLD = 0.15;
 const REST = [0, 0.45, 0.45, 0.6];   // 장면마다 글이 다 나온 자리 (장면 안에서 0~1). 휴대폰은 여기서 멈춤
@@ -163,6 +163,7 @@ export function initIntro() {
       flag(document.body, 'revealed', r >= 1);
       flag(document.body, 'in-content', b > 0.6);
       flag(hint, 'is-off', y > 30); hint.tabIndex=y>30?-1:0;
+      flag(document.body, 'scrolled', y > 30);   // 첫 화면을 벗어남 → 위쪽 메뉴에 로고 표시
       const depthOn = cam > 0.25 && b < 0.4;
       flag(depthEl, 'is-on', depthOn);
       const depth = b > 0.01 ? 600 : depthOn ? Math.round(depthAt(f)) : depthShown;
@@ -212,7 +213,7 @@ function startLoader(seq, onDone) {
   seq.firstReady.then(() => {
     if (!seq.imgs.some(Boolean) && document.body.classList.contains('is-loading') && !document.body.classList.contains('pg-open')) {
       document.body.classList.add('basic');
-      document.querySelectorAll(".footer-links a[href='#top']").forEach(a => a.textContent = '첫 화면으로 ↑');
+      document.querySelectorAll(".footer a[href='#top']").forEach(a => a.textContent = '첫 화면으로 ↑');
     }
     clearInterval(prog);
     const wait = Math.max(0, MIN_SHOW - (performance.now() - t0));
